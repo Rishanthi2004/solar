@@ -1,0 +1,6 @@
+{
+  "name": "Masimagam Solar & Batteries",
+  "description": "Solar panels, solar batteries, inverters, on-grid and off-grid solar systems, and solar water pump sets in Thottiyam, Trichy, Tamil Nadu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
