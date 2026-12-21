@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BatteryCharging, Cpu, Home, Sun, Zap } from 'lucide-react';
@@ -18,12 +20,12 @@ export const HowSolarWorksSection: React.FC = () => {
         {/* Heading & Flow Mode Switch */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-semibold tracking-wide text-[#18756C]">
-              How Solar Works
-            </p>
-            <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
-              Sunlight to Everyday Power
+            <h2 className="text-balance font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
+              How a Solar System Works
             </h2>
+            <p className="mt-1.5 text-sm text-[#435B78]">
+              From sunlight on your roof to running fans, lights and pumps.
+            </p>
           </div>
 
           <div className="inline-flex shrink-0 rounded-xl border border-[#162B47]/12 bg-white p-1">

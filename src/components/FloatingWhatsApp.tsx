@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { buildWhatsAppUrl } from '../data/solarData';
@@ -9,11 +11,11 @@ export const FloatingWhatsApp: React.FC = () => {
   return (
     <motion.a
       href={buildWhatsAppUrl(
-        'Hello Masimagam Solar & Batteries, I would like to enquire about solar products.'
+        'Hello MASIMAGAM SOLAR AND BATTERY, I would like to enquire about solar systems, batteries, and services.'
       )}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with Masimagam Solar & Batteries on WhatsApp"
+      aria-label="Chat with MASIMAGAM SOLAR AND BATTERY on WhatsApp"
       title="Chat on WhatsApp"
       initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}

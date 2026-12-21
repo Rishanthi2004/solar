@@ -1,3 +1,5 @@
+'use client';
+
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -26,12 +28,12 @@ export const WhyChooseUsSection: React.FC = () => {
     <section id="why-choose-us" className="bg-white py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
-          <p className="text-xs font-semibold tracking-wide text-[#18756C] sm:text-sm">
-            Why Choose Us
-          </p>
-          <h2 className="text-balance mt-1.5 font-display text-2xl font-bold tracking-tight text-[#162B47] sm:mt-2 sm:text-4xl">
-            Why Masimagam Solar
+          <h2 className="text-balance font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl">
+            Why Customers Visit Us
           </h2>
+          <p className="mt-1.5 text-sm text-[#435B78]">
+            Straightforward product advice and support from our store in Thottiyam.
+          </p>
         </div>
 
         <div className="mt-7 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-3">

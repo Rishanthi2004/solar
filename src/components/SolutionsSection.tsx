@@ -1,48 +1,53 @@
+'use client';
+
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Building2, CheckCircle2, Factory, Home, Sprout } from 'lucide-react';
+import {
+  ArrowRight,
+  BatteryCharging,
+  Building2,
+  CheckCircle2,
+  Home,
+  Network,
+  Sprout,
+} from 'lucide-react';
 import { SOLAR_SOLUTIONS, SolarSolution } from '../data/solarData';
 import { ResilientImage } from './ResilientImage';
 import { SystemDiagramVisual } from './SystemDiagramVisual';
-
-interface SolutionsSectionProps {
-  onEnquireSolution: (requirementType: string, systemType: string, note: string) => void;
-}
 
 const SOLUTION_ICONS: Record<string, React.ElementType> = {
   residential: Home,
   commercial: Building2,
   agricultural: Sprout,
-  industrial: Factory,
+  ongrid: Network,
+  offgrid: BatteryCharging,
 };
 
-export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSolution }) => {
+export const SolutionsSection: React.FC = () => {
   const [activeId, setActiveId] = useState<string>(SOLAR_SOLUTIONS[0].id);
   const shouldReduceMotion = useReducedMotion();
 
   const activeSolution: SolarSolution =
     SOLAR_SOLUTIONS.find((s) => s.id === activeId) ?? SOLAR_SOLUTIONS[0];
 
-  const handleEnquire = (solution: SolarSolution) => {
-    onEnquireSolution(
-      solution.requirementType,
-      solution.systemType,
-      `Interested in ${solution.title}. Please share sizing and product options.`
-    );
-  };
+  const quoteParams = new URLSearchParams({
+    requirement: activeSolution.requirementType,
+    system: activeSolution.systemType,
+    message: `Interested in ${activeSolution.title}. Please share sizing and product options.`,
+  });
 
   return (
-    <section id="solutions" className="bg-[#162B47] py-16 text-white sm:py-20 lg:py-24">
+    <section id="solutions" className="bg-[#162B47] py-14 text-white sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header & Sliding Tab Switcher */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-semibold tracking-wide text-[#F2B035]">
-              Solar Solutions
-            </p>
-            <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Built for Every Setting
+            <h2 className="text-balance font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Solar Setups for Different Uses
             </h2>
+            <p className="mt-1.5 text-sm text-white/75">
+              Pick a category to see how each system works for homes, shops and farms.
+            </p>
           </div>
 
           <div
@@ -79,7 +84,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
           </div>
         </div>
 
-        {/* Active Spotlight Card */}
         <div className="mt-9 overflow-hidden rounded-2xl border border-white/12 bg-[#203E63]/65">
           <AnimatePresence mode="wait">
             <motion.div
@@ -90,7 +94,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="grid grid-cols-1 items-stretch lg:grid-cols-12"
             >
-              {/* Imagery / Visual Panel */}
               <div className="relative min-h-[260px] overflow-hidden bg-[#0F2038] lg:col-span-6 lg:min-h-[380px]">
                 {activeSolution.image ? (
                   <motion.div
@@ -114,7 +117,6 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
                 )}
               </div>
 
-              {/* Concise Details Panel */}
               <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6 lg:p-10">
                 <div>
                   <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
@@ -146,16 +148,13 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
                 </div>
 
                 <div className="mt-7">
-                  <motion.button
-                    type="button"
-                    whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                    onClick={() => handleEnquire(activeSolution)}
-                    className="group inline-flex min-h-[46px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B035] px-5 py-2.5 text-sm font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035]"
+                  <Link
+                    href={`/contact?${quoteParams.toString()}`}
+                    className="group inline-flex min-h-[46px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B035] px-5 py-2.5 text-sm font-semibold text-[#0F2038] transition-all hover:scale-[1.02] hover:bg-[#E89B2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035]"
                   >
-                    <span>Enquire About {activeSolution.shortLabel} Solar</span>
+                    <span>Enquire About {activeSolution.title}</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                  </motion.button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

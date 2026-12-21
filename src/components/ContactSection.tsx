@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   AlertCircle,
@@ -26,7 +29,7 @@ export interface EnquiryPrefill {
 }
 
 interface ContactSectionProps {
-  prefill: EnquiryPrefill | null;
+  prefill?: EnquiryPrefill | null;
 }
 
 interface FormValues {
@@ -70,6 +73,11 @@ const SYSTEM_OPTIONS = [
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
   const shouldReduceMotion = useReducedMotion();
+  const searchParams = useSearchParams();
+  const queryReq = searchParams.get('requirement');
+  const querySys = searchParams.get('system');
+  const queryMsg = searchParams.get('message');
+
   const [values, setValues] = useState<FormValues>({
     name: '',
     phone: '',
@@ -83,6 +91,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedData, setSubmittedData] = useState<FormValues | null>(null);
   const [copiedAddress, setCopiedAddress] = useState(false);
+
+  useEffect(() => {
+    if (queryReq || querySys || queryMsg) {
+      setValues((prev) => ({
+        ...prev,
+        requirementType:
+          queryReq && REQUIREMENT_OPTIONS.includes(queryReq) ? queryReq : prev.requirementType,
+        systemType: querySys && SYSTEM_OPTIONS.includes(querySys) ? querySys : prev.systemType,
+        message: queryMsg || prev.message,
+      }));
+    }
+  }, [queryReq, querySys, queryMsg]);
 
   useEffect(() => {
     if (!prefill) return;
@@ -180,15 +200,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
   };
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="border-t border-[#162B47]/8 bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
-          <p className="text-sm font-semibold tracking-wide text-[#18756C]">
-            Enquiry &amp; Contact
-          </p>
-          <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
-            Get a Solar Quote
+          <h2 className="text-balance font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
+            Have a Question? Talk to Us.
           </h2>
+          <p className="mt-2 max-w-2xl text-sm text-[#435B78] sm:text-base">
+            Need help choosing a battery or solar system? Tell us what you need and we will help you
+            with your enquiry.
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
@@ -321,7 +342,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       value={values.phone}
                       onChange={(e) => handleChange('phone', e.target.value)}
                       aria-invalid={Boolean(errors.phone)}
-                      placeholder="080567 89372"
+                      placeholder="+91 80567 89372"
                       className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:outline-none ${
                         errors.phone
                           ? 'border-red-500 focus:border-red-600'
@@ -453,7 +474,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                     href={buildWhatsAppUrl(
-                      `Hello Masimagam Solar & Batteries, I have an enquiry about ${values.systemType} (${values.requirementType}).`
+                      `Hello ${BUSINESS_INFO.name}, I have an enquiry about ${values.systemType} (${values.requirementType}).${
+                        values.message.trim() ? ` Details: ${values.message.trim()}` : ''
+                      }`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -484,7 +507,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     <User className="mt-0.5 h-4 w-4 shrink-0 text-[#3EC0B2]" />
                     <div>
                       <p className="font-semibold text-white">{BUSINESS_INFO.contactPerson}</p>
-                      <p className="text-xs text-white/65">Solar &amp; Battery Specialist</p>
+                      <p className="text-xs text-white/65">Owner &amp; Enquiry Contact</p>
                     </div>
                   </div>
 
@@ -547,19 +570,39 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-2.5 border-t border-white/15 pt-5">
+              <div className="mt-6 grid grid-cols-1 gap-2.5 border-t border-white/15 pt-5 sm:grid-cols-2">
                 <a
                   href={BUSINESS_INFO.phoneHref}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#F2B035] px-3.5 py-2 text-xs font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D]"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#F2B035] px-3.5 py-2 text-xs font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D]"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>Call Now</span>
                 </a>
                 <a
+                  href={buildWhatsAppUrl(
+                    `Hello ${BUSINESS_INFO.name}, I would like to enquire about ${values.systemType} (${values.requirementType}).`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#25D366] px-3.5 py-2 text-xs font-semibold text-[#0F2038] transition-colors hover:bg-[#20BD5A]"
+                >
+                  <WhatsAppIcon className="h-3.5 w-3.5 text-[#0F2038]" />
+                  <span>WhatsApp Enquiry</span>
+                </a>
+                <a
+                  href={BUSINESS_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                >
+                  <MapPin className="h-3.5 w-3.5 text-[#F2B035]" />
+                  <span>Google Maps</span>
+                </a>
+                <a
                   href={BUSINESS_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                 >
                   <Instagram className="h-3.5 w-3.5 text-[#F2B035]" />
                   <span>Instagram</span>
@@ -568,7 +611,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   href={BUSINESS_INFO.facebookVideoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
+                  className="inline-flex min-h-[42px] items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20 sm:col-span-2"
                 >
                   <Video className="h-3.5 w-3.5 text-[#F2B035]" />
                   <span>Facebook Promo Clip</span>
@@ -588,8 +631,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
         >
           <div className="relative h-[300px] w-full bg-[#E7F5F3] sm:h-[360px]">
             <iframe
-              title="Masimagam Solar & Batteries Location on Google Maps"
-              src="https://maps.google.com/maps?q=Masimagam+Solar+%26+Batteries,+No.+22,+Salem+Main+Road,+Opposite+Bus+Stand,+Thottiyam,+Trichy,+Tamil+Nadu+621215&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              title="MASIMAGAM SOLAR AND BATTERY Location on Google Maps"
+              src="https://maps.google.com/maps?q=Masimagam+Solar+%26+Batteries,+Salem+Main+Road,+Opposite+Matha+School,+Thottiyam,+Tamil+Nadu+621215&t=&z=16&ie=UTF8&iwloc=&output=embed"
               className="h-full w-full border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -602,7 +645,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#18756C]" />
               <div>
                 <p className="font-display text-sm font-bold text-[#162B47]">
-                  Masimagam Solar &amp; Batteries · Opposite Bus Stand, Thottiyam
+                  {BUSINESS_INFO.name} · {BUSINESS_INFO.shortAddress}
                 </p>
                 <p className="text-xs text-[#5A708B]">{BUSINESS_INFO.addressNote}</p>
               </div>
@@ -613,7 +656,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
               rel="noopener noreferrer"
               className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#162B47] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#203E63]"
             >
-              <span>Open in Google Maps</span>
+              <span>Get Directions</span>
               <ExternalLink className="h-3.5 w-3.5 text-[#F2B035]" />
             </a>
           </div>

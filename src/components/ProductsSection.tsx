@@ -1,6 +1,9 @@
+'use client';
+
 import React, { useEffect, useMemo, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Eye, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   buildWhatsAppUrl,
@@ -9,33 +12,25 @@ import {
   SOLAR_PRODUCTS,
   SolarProduct,
 } from '../data/solarData';
+import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
 import { SystemDiagramVisual } from './SystemDiagramVisual';
 
-interface ProductsSectionProps {
-  selectedCategory: 'All' | ProductCategory;
-  onCategoryChange: (category: 'All' | ProductCategory) => void;
-  onEnquireProduct: (product: SolarProduct) => void;
-}
+export const ProductsSection: React.FC = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get('category');
 
-export const ProductsSection: React.FC<ProductsSectionProps> = ({
-  selectedCategory,
-  onCategoryChange,
-  onEnquireProduct,
-}) => {
+  const [selectedCategory, setSelectedCategory] = useState<'All' | ProductCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isFiltering, setIsFiltering] = useState(false);
   const [activeProduct, setActiveProduct] = useState<SolarProduct | null>(null);
   const shouldReduceMotion = useReducedMotion();
 
-  const handleCategorySelect = (category: 'All' | ProductCategory) => {
-    if (category === selectedCategory) return;
-    if (!shouldReduceMotion) {
-      setIsFiltering(true);
-      setTimeout(() => setIsFiltering(false), 140);
+  useEffect(() => {
+    if (categoryParam && PRODUCT_CATEGORIES.includes(categoryParam as ProductCategory)) {
+      setSelectedCategory(categoryParam as ProductCategory);
     }
-    onCategoryChange(category);
-  };
+  }, [categoryParam]);
 
   useEffect(() => {
     if (!activeProduct) return;
@@ -62,25 +57,25 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
     });
   }, [selectedCategory, searchQuery]);
 
-  const resetFilters = () => {
-    setSearchQuery('');
-    onCategoryChange('All');
+  const handleRequestQuote = (product: SolarProduct) => {
+    setActiveProduct(null);
+    const params = new URLSearchParams({
+      system: product.systemTypeOption,
+      message: `Hello MASIMAGAM SOLAR AND BATTERY, I am interested in ${product.name} (${product.category}). Please share available models, sizing guidance, and pricing.`,
+    });
+    router.push(`/contact?${params.toString()}`);
   };
 
   return (
-    <section id="products" className="bg-[#F4F7FA] py-12 sm:py-20 lg:py-24">
+    <section id="products" className="bg-[#F4F7FA] py-12 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 sm:gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#18756C] sm:text-sm">
-              Products
-            </p>
-            <h2 className="text-balance mt-1.5 font-display text-2xl font-bold tracking-tight text-[#162B47] sm:mt-2 sm:text-4xl">
-              Solar Equipment
+            <h2 className="text-balance font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl">
+              Take a Look at What We Offer
             </h2>
-            <p className="mt-1.5 hidden text-sm text-[#5A708B] sm:block">
-              Sample specifications shown — enquire for exact models and pricing.
+            <p className="mt-1.5 text-sm text-[#5A708B]">
+              Pick a category or search below. Click any product to see details or message us on WhatsApp.
             </p>
           </div>
 
@@ -98,7 +93,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
-              className="min-h-[42px] w-full rounded-xl border border-[#162B47]/15 bg-white pl-10 pr-9 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:border-[#27A59A] focus:outline-none sm:min-h-[44px]"
+              className="min-h-[44px] w-full rounded-xl border border-[#162B47]/15 bg-white pl-10 pr-9 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:border-[#27A59A] focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -113,33 +108,21 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
           </div>
         </div>
 
-        {/* Category Filter Tabs: single scrollable row on mobile, wrapped on desktop */}
         <div
           role="tablist"
           aria-label="Filter products by category"
-          className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl border border-[#162B47]/10 bg-white p-1.5 sm:mt-7 sm:flex-wrap sm:overflow-visible"
+          className="no-scrollbar mt-6 flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl border border-[#162B47]/10 bg-white p-1.5 sm:flex-wrap sm:overflow-visible"
         >
           {(['All', ...PRODUCT_CATEGORIES] as const).map((category) => {
             const isSelected = selectedCategory === category;
-            const mobileLabel =
-              category === 'All'
-                ? 'All'
-                : category === 'On-grid Solar Systems'
-                  ? 'On-Grid'
-                  : category === 'Off-grid Solar Systems'
-                    ? 'Off-Grid'
-                    : category === 'Solar Water Pump Sets'
-                      ? 'Pump Sets'
-                      : category;
-            const desktopLabel = category === 'All' ? 'All Categories' : category;
             return (
               <button
                 key={category}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => handleCategorySelect(category)}
-                className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-sm ${
+                onClick={() => setSelectedCategory(category)}
+                className={`relative min-h-[40px] shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   isSelected ? 'text-white' : 'text-[#435B78] hover:text-[#162B47]'
                 }`}
               >
@@ -150,38 +133,24 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     className="absolute inset-0 rounded-lg bg-[#162B47]"
                   />
                 )}
-                <span className="relative z-10 sm:hidden">{mobileLabel}</span>
-                <span className="relative z-10 hidden sm:inline">{desktopLabel}</span>
+                <span className="relative z-10">{category === 'All' ? 'All Categories' : category}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Product Grid: compact 2-column on mobile, 3-column on desktop */}
-        <div className="mt-5 sm:mt-8">
-          {isFiltering ? (
-            <div
-              aria-live="polite"
-              className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3"
-            >
-              {[1, 2, 3, 4].map((slot) => (
-                <div
-                  key={slot}
-                  className="h-[230px] animate-pulse rounded-xl border border-[#162B47]/10 bg-white p-3 sm:h-[380px] sm:rounded-2xl sm:p-5"
-                >
-                  <div className="aspect-square w-full rounded-lg bg-[#E7F5F3] sm:aspect-4/3 sm:rounded-xl" />
-                  <div className="mt-3 h-4 w-3/4 rounded bg-[#E7F5F3] sm:mt-5 sm:h-5" />
-                </div>
-              ))}
-            </div>
-          ) : filteredProducts.length === 0 ? (
-            <div className="rounded-2xl border border-[#162B47]/10 bg-white px-6 py-10 text-center sm:py-12">
-              <p className="font-display text-base font-semibold text-[#162B47] sm:text-lg">
-                No matching solar products found
+        <div className="mt-8">
+          {filteredProducts.length === 0 ? (
+            <div className="rounded-2xl border border-[#162B47]/10 bg-white px-6 py-12 text-center">
+              <p className="font-display text-lg font-semibold text-[#162B47]">
+                No matching products found
               </p>
               <button
                 type="button"
-                onClick={resetFilters}
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedCategory('All');
+                }}
                 className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#162B47] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#203E63]"
               >
                 Reset Filters
@@ -193,99 +162,20 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3"
             >
               <AnimatePresence mode="popLayout">
-                {filteredProducts.map((product, index) => {
-                  const whatsappHref = buildWhatsAppUrl(
-                    `Hello Masimagam Solar & Batteries, I would like to enquire about ${product.name} (${product.category}).`
-                  );
-
-                  return (
-                    <motion.article
-                      key={product.id}
-                      layout
-                      initial={shouldReduceMotion ? false : { opacity: 0, y: 16, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-                      whileHover={shouldReduceMotion ? undefined : { y: -6 }}
-                      transition={{
-                        duration: 0.32,
-                        delay: index * 0.04,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#162B47]/10 bg-white transition-shadow duration-200 hover:shadow-lg sm:rounded-2xl"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setActiveProduct(product)}
-                        className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#27A59A]"
-                      >
-                        <div className="relative aspect-square w-full overflow-hidden bg-[#EEF3F8] sm:aspect-4/3">
-                          {product.image ? (
-                            <ResilientImage
-                              src={product.image}
-                              alt={product.name}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                              fallbackTitle={product.name}
-                            />
-                          ) : (
-                            <SystemDiagramVisual
-                              variant={product.diagramType ?? 'ongrid'}
-                              className="h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
-                            />
-                          )}
-                        </div>
-
-                        <div className="p-3 sm:p-6">
-                          <div className="hidden items-center gap-2 text-xs text-[#5A708B] sm:flex">
-                            <span className="font-medium text-[#18756C]">
-                              {product.category}
-                            </span>
-                            <span aria-hidden="true">·</span>
-                            <span>Sample</span>
-                          </div>
-
-                          <h3 className="line-clamp-2 font-display text-xs font-bold leading-snug text-[#162B47] sm:mt-1.5 sm:text-xl">
-                            {product.name}
-                          </h3>
-                          <p className="mt-1.5 hidden text-sm leading-relaxed text-[#435B78] sm:block">
-                            {product.shortDescription}
-                          </p>
-                        </div>
-                      </button>
-
-                      <div className="flex items-center gap-1.5 border-t border-[#162B47]/8 bg-[#F4F7FA]/75 p-2 sm:gap-2.5 sm:px-6 sm:py-3.5">
-                        <motion.button
-                          type="button"
-                          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                          onClick={() => setActiveProduct(product)}
-                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[#162B47]/18 bg-white px-2 py-1.5 text-[11px] font-semibold text-[#162B47] transition-colors hover:border-[#27A59A]/60 hover:bg-[#F4F7FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27A59A] sm:min-h-[42px] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs"
-                        >
-                          <Eye className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                          <span className="sm:hidden">Details</span>
-                          <span className="hidden sm:inline">View Details</span>
-                        </motion.button>
-
-                        <motion.a
-                          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                          href={whatsappHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Enquire about ${product.name} on WhatsApp`}
-                          className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#162B47] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#203E63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035] sm:min-h-[42px] sm:flex-1 sm:px-3.5 sm:py-2"
-                        >
-                          <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
-                          <span className="hidden sm:inline">WhatsApp</span>
-                        </motion.a>
-                      </div>
-                    </motion.article>
-                  );
-                })}
+                {filteredProducts.map((product, index) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    index={index}
+                    onViewDetails={setActiveProduct}
+                  />
+                ))}
               </AnimatePresence>
             </motion.div>
           )}
         </div>
       </div>
 
-      {/* Product Details Modal */}
       <AnimatePresence>
         {activeProduct && (
           <motion.div
@@ -371,18 +261,14 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <button
                     type="button"
-                    onClick={() => {
-                      const prod = activeProduct;
-                      setActiveProduct(null);
-                      onEnquireProduct(prod);
-                    }}
+                    onClick={() => handleRequestQuote(activeProduct)}
                     className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-lg bg-[#F2B035] px-5 py-2.5 text-sm font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D]"
                   >
                     Request Quote
                   </button>
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello Masimagam Solar & Batteries, please share available options and pricing for ${activeProduct.name}.`
+                      `Hello MASIMAGAM SOLAR AND BATTERY, please share available options and pricing for ${activeProduct.name} (${activeProduct.category}).`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

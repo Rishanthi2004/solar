@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { SunMedium } from 'lucide-react';
 
@@ -12,7 +14,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Masimagam Solar & Batteries',
+  fallbackTitle = 'MASIMAGAM SOLAR AND BATTERY',
 }) => {
   const [hasError, setHasError] = useState(false);
 

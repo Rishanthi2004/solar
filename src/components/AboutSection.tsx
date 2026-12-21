@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
@@ -17,31 +19,31 @@ import { ResilientImage } from './ResilientImage';
 const ABOUT_HIGHLIGHTS = [
   {
     id: 'equipment',
-    title: 'Multi-Brand Supply',
+    title: 'Solar & Battery Range',
     icon: Layers,
     detail:
-      'Authorized multi-brand solar panels, batteries, UPS (Online/Offline), inverters, DC Home / RO, CCTV installation, and solar pump sets.',
+      'We keep solar panels, tubular and lithium batteries, UPS units, DC Home / RO setups, CCTV cameras and solar pump sets.',
   },
   {
     id: 'systems',
     title: 'On-Grid & Off-Grid',
     icon: BatteryCharging,
     detail:
-      'Grid-tied bill reduction setups and battery-backed systems tailored to local power conditions.',
+      'We supply both grid-connected solar systems and battery-backed setups depending on your area power supply.',
   },
   {
     id: 'guidance',
-    title: 'Local Sizing Guidance',
+    title: 'Direct Sizing Advice',
     icon: Compass,
     detail:
-      'Clear component matching based on your home appliances, shop load, or farm pump HP.',
+      'Speak directly with C. Janarthanam B.E. to match the right system size to your home appliances, shop load or farm motor.',
   },
   {
     id: 'projects',
-    title: 'Mini & Major Projects',
+    title: 'Small & Large Setups',
     icon: Wrench,
     detail:
-      'Direct support from enquiry through setup for mini and major solar projects across homes, businesses, and farms.',
+      'We help with single-home battery upgrades as well as larger school, shop and agricultural solar installations.',
   },
 ];
 
@@ -56,7 +58,6 @@ export const AboutSection: React.FC = () => {
     <section id="about" className="overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Visual Column */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: -28 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -66,7 +67,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#162B47]/10 bg-[#F4F7FA]">
               <ResilientImage
-                src="/src/assets/images/about_solar_engineering_1797587188974.jpg"
+                src="/images/about_solar_engineering_1797587188974.jpg"
                 alt="Clean indoor solar hybrid inverter and battery storage system overlooking rooftop solar panels"
                 className="h-72 w-full flex-1 object-cover transition-transform duration-500 group-hover:scale-105 lg:h-full"
                 fallbackTitle="Solar Equipment & Systems"
@@ -83,7 +84,6 @@ export const AboutSection: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* Right Editorial Content Column */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -96,14 +96,13 @@ export const AboutSection: React.FC = () => {
                 About Us · {BUSINESS_INFO.dealsIn}
               </p>
               <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
-                Powering a Smarter Tomorrow
+                Your Local Solar &amp; Battery Store in Thottiyam
               </h2>
 
-              <p className="mt-4 text-base leading-relaxed text-[#435B78]">
+              <p className="text-pretty mt-4 text-base leading-relaxed text-[#435B78]">
                 {BUSINESS_INFO.overview}
               </p>
 
-              {/* Social Updates & Local Promo Links */}
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#18756C] sm:text-sm">
                 <a
                   href={BUSINESS_INFO.instagramUrl}
@@ -130,10 +129,9 @@ export const AboutSection: React.FC = () => {
                 </a>
               </div>
 
-              {/* Verified Operational Figures */}
               <div className="mt-7 grid grid-cols-3 gap-4 border-y border-[#162B47]/10 py-5">
                 {[
-                  { value: '6', label: 'Product Lines', isRating: false },
+                  { value: '8', label: 'Product Categories', isRating: false },
                   {
                     value: BUSINESS_INFO.rating,
                     label: BUSINESS_INFO.ratingSource,
@@ -163,17 +161,6 @@ export const AboutSection: React.FC = () => {
               </div>
               <p className="mt-2.5 text-xs text-[#5A708B]">{BUSINESS_INFO.ratingNote}</p>
 
-              {/* Brands We Deal In (from business card) */}
-              <div className="mt-5 rounded-xl border border-[#162B47]/10 bg-[#F4F7FA] px-4 py-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#D4881C]">
-                  Brands We Deal In
-                </p>
-                <p className="mt-1 text-xs font-semibold leading-relaxed text-[#233E63] sm:text-sm">
-                  {BUSINESS_INFO.brands.join(' · ')}
-                </p>
-              </div>
-
-              {/* Interactive Feature Highlights with layoutId */}
               <div className="mt-5">
                 <div className="grid grid-cols-2 gap-2.5">
                   {ABOUT_HIGHLIGHTS.map((item) => {
