@@ -27,8 +27,6 @@ export const BUSINESS_INFO = {
     'Luminous',
     'UTL',
     'Toraque',
-    'Vion',
-    'Intu',
   ],
   instagramUrl: 'https://www.instagram.com/masimagamsolarbatteries/',
   facebookVideoUrl:
@@ -59,8 +57,6 @@ export const BATTERY_INVERTER_BRANDS: BrandItem[] = [
 export const LITHIUM_BATTERY_BRANDS: BrandItem[] = [
   { name: 'Eastman', tag: 'Lithium Battery', logoSrc: '/brands/eastman.png' },
   { name: 'Toraque', tag: 'Lithium Battery', logoSrc: '/brands/torque.png' },
-  { name: 'Vion', tag: 'Lithium Battery' },
-  { name: 'Intu', tag: 'Lithium Battery' },
   { name: 'V-Guard', tag: 'Lithium Battery', logoSrc: '/brands/vguard.png' },
 ];
 
@@ -257,7 +253,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     fullDescription:
       'Space-saving lithium battery packs suitable for homes, clinics and offices looking for compact storage.',
     image: '/images/about_solar_engineering_1797587188974.jpg',
-    specNote: 'Eastman · Toraque · Vion · Intu · V-Guard',
+    specNote: 'Eastman · Toraque · V-Guard',
     sampleSpecs: [
       { label: 'Battery Type', value: 'Lithium Storage Pack' },
       { label: 'Mounting', value: 'Wall or rack mounted' },
