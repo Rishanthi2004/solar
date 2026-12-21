@@ -20,7 +20,7 @@ export const FloatingWhatsApp: React.FC = () => {
       whileHover={shouldReduceMotion ? undefined : { scale: 1.08, y: -2 }}
       whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 360, damping: 22 }}
-      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full drop-shadow-[0_6px_14px_rgba(8,35,25,0.28)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full drop-shadow-[0_6px_14px_rgba(15,32,56,0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
     >
       <WhatsAppIcon variant="badge" className="h-14 w-14" />
     </motion.a>

@@ -12,6 +12,7 @@ import {
   Phone,
   Send,
   Star,
+  User,
   Video,
 } from 'lucide-react';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../data/solarData';
@@ -52,6 +53,7 @@ const REQUIREMENT_OPTIONS = [
   'Agriculture / Farm Pump',
   'Industrial Project',
   'Battery / Inverter Upgrade',
+  'UPS / DC Home / CCTV',
 ];
 
 const SYSTEM_OPTIONS = [
@@ -61,6 +63,8 @@ const SYSTEM_OPTIONS = [
   'On-Grid System',
   'Off-Grid System',
   'Solar Water Pump Set',
+  'UPS (Online/Offline)',
+  'DC Home / RO / CCTV',
   'Complete Project Guidance',
 ];
 
@@ -179,10 +183,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
     <section id="contact" className="bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div>
-          <p className="text-sm font-semibold tracking-wide text-[#1B7A4E]">
+          <p className="text-sm font-semibold tracking-wide text-[#18756C]">
             Enquiry &amp; Contact
           </p>
-          <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-[#0E3A2A] sm:text-4xl">
+          <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-[#162B47] sm:text-4xl">
             Get a Solar Quote
           </h2>
         </div>
@@ -194,7 +198,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-center rounded-2xl border border-[#0E3A2A]/12 bg-[#F8FAF7] p-6 sm:p-8 lg:col-span-7"
+            className="flex flex-col justify-center rounded-2xl border border-[#162B47]/12 bg-[#F4F7FA] p-6 sm:p-8 lg:col-span-7"
           >
             {submittedData ? (
               <motion.div
@@ -204,11 +208,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                 aria-live="polite"
                 className="py-2"
               >
-                <div className="flex items-start gap-3 rounded-xl border border-[#1B7A4E]/30 bg-[#E9F4EE] p-5 text-[#0E3A2A]">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#1B7A4E]" />
+                <div className="flex items-start gap-3 rounded-xl border border-[#27A59A]/35 bg-[#E7F5F3] p-5 text-[#162B47]">
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#18756C]" />
                   <div>
                     <h3 className="font-display text-xl font-bold">Enquiry Ready</h3>
-                    <p className="mt-1 text-sm text-[#2C473B]">
+                    <p className="mt-1 text-sm text-[#2C435E]">
                       Thank you, <span className="font-semibold">{submittedData.name}</span>. Send
                       your enquiry directly on WhatsApp or call{' '}
                       <a href={BUSINESS_INFO.phoneHref} className="font-semibold underline">
@@ -219,20 +223,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   </div>
                 </div>
 
-                <dl className="mt-5 divide-y divide-[#0E3A2A]/10 rounded-xl border border-[#0E3A2A]/10 bg-white px-5 py-1 text-sm">
+                <dl className="mt-5 divide-y divide-[#162B47]/10 rounded-xl border border-[#162B47]/10 bg-white px-5 py-1 text-sm">
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#4D685C]">Requirement</dt>
-                    <dd className="font-semibold text-[#0E3A2A]">
+                    <dt className="text-[#5A708B]">Requirement</dt>
+                    <dd className="font-semibold text-[#162B47]">
                       {submittedData.requirementType}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#4D685C]">System</dt>
-                    <dd className="font-semibold text-[#0E3A2A]">{submittedData.systemType}</dd>
+                    <dt className="text-[#5A708B]">System</dt>
+                    <dd className="font-semibold text-[#162B47]">{submittedData.systemType}</dd>
                   </div>
                   <div className="flex justify-between gap-4 py-3">
-                    <dt className="text-[#4D685C]">Phone</dt>
-                    <dd className="font-mono font-medium text-[#0E3A2A] tabular-nums">
+                    <dt className="text-[#5A708B]">Phone</dt>
+                    <dd className="font-mono font-medium text-[#162B47] tabular-nums">
                       {submittedData.phone}
                     </dd>
                   </div>
@@ -245,7 +249,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     href={buildSubmittedWhatsAppLink(submittedData)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#0E3A2A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#134C37]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#162B47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#203E63]"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                     <span>Send via WhatsApp</span>
@@ -256,7 +260,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       setSubmittedData(null);
                       setValues((prev) => ({ ...prev, message: '' }));
                     }}
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-[#0E3A2A]/20 bg-white px-5 py-2.5 text-sm font-semibold text-[#0E3A2A] transition-colors hover:bg-[#F8FAF7]"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-[#162B47]/20 bg-white px-5 py-2.5 text-sm font-semibold text-[#162B47] transition-colors hover:bg-[#F4F7FA]"
                   >
                     New Enquiry
                   </button>
@@ -278,7 +282,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   <div>
                     <label
                       htmlFor="enquiry-name"
-                      className="block text-xs font-semibold text-[#0E3A2A]"
+                      className="block text-xs font-semibold text-[#162B47]"
                     >
                       Customer Name *
                     </label>
@@ -289,10 +293,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       onChange={(e) => handleChange('name', e.target.value)}
                       aria-invalid={Boolean(errors.name)}
                       placeholder="Your name"
-                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#0E3A2A] placeholder:text-[#788E83] focus:outline-none ${
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:outline-none ${
                         errors.name
                           ? 'border-red-500 focus:border-red-600'
-                          : 'border-[#0E3A2A]/15 focus:border-[#1B7A4E]'
+                          : 'border-[#162B47]/15 focus:border-[#27A59A]'
                       }`}
                     />
                     {errors.name && (
@@ -306,7 +310,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   <div>
                     <label
                       htmlFor="enquiry-phone"
-                      className="block text-xs font-semibold text-[#0E3A2A]"
+                      className="block text-xs font-semibold text-[#162B47]"
                     >
                       Phone Number *
                     </label>
@@ -318,10 +322,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       onChange={(e) => handleChange('phone', e.target.value)}
                       aria-invalid={Boolean(errors.phone)}
                       placeholder="080567 89372"
-                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#0E3A2A] placeholder:text-[#788E83] focus:outline-none ${
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:outline-none ${
                         errors.phone
                           ? 'border-red-500 focus:border-red-600'
-                          : 'border-[#0E3A2A]/15 focus:border-[#1B7A4E]'
+                          : 'border-[#162B47]/15 focus:border-[#27A59A]'
                       }`}
                     />
                     {errors.phone && (
@@ -337,7 +341,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   <div>
                     <label
                       htmlFor="enquiry-email"
-                      className="block text-xs font-semibold text-[#0E3A2A]"
+                      className="block text-xs font-semibold text-[#162B47]"
                     >
                       Email (Optional)
                     </label>
@@ -348,10 +352,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       onChange={(e) => handleChange('email', e.target.value)}
                       aria-invalid={Boolean(errors.email)}
                       placeholder="you@example.com"
-                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#0E3A2A] placeholder:text-[#788E83] focus:outline-none ${
+                      className={`mt-1.5 min-h-[44px] w-full rounded-xl border bg-white px-3.5 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:outline-none ${
                         errors.email
                           ? 'border-red-500 focus:border-red-600'
-                          : 'border-[#0E3A2A]/15 focus:border-[#1B7A4E]'
+                          : 'border-[#162B47]/15 focus:border-[#27A59A]'
                       }`}
                     />
                     {errors.email && (
@@ -365,7 +369,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   <div>
                     <label
                       htmlFor="enquiry-req"
-                      className="block text-xs font-semibold text-[#0E3A2A]"
+                      className="block text-xs font-semibold text-[#162B47]"
                     >
                       Requirement *
                     </label>
@@ -373,7 +377,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       id="enquiry-req"
                       value={values.requirementType}
                       onChange={(e) => handleChange('requirementType', e.target.value)}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#0E3A2A]/15 bg-white px-3 text-sm text-[#0E3A2A] focus:border-[#1B7A4E] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#162B47]/15 bg-white px-3 text-sm text-[#162B47] focus:border-[#27A59A] focus:outline-none"
                     >
                       {REQUIREMENT_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -386,7 +390,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   <div>
                     <label
                       htmlFor="enquiry-sys"
-                      className="block text-xs font-semibold text-[#0E3A2A]"
+                      className="block text-xs font-semibold text-[#162B47]"
                     >
                       System Type *
                     </label>
@@ -394,7 +398,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                       id="enquiry-sys"
                       value={values.systemType}
                       onChange={(e) => handleChange('systemType', e.target.value)}
-                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#0E3A2A]/15 bg-white px-3 text-sm text-[#0E3A2A] focus:border-[#1B7A4E] focus:outline-none"
+                      className="mt-1.5 min-h-[44px] w-full rounded-xl border border-[#162B47]/15 bg-white px-3 text-sm text-[#162B47] focus:border-[#27A59A] focus:outline-none"
                     >
                       {SYSTEM_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -408,7 +412,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                 <div>
                   <label
                     htmlFor="enquiry-msg"
-                    className="block text-xs font-semibold text-[#0E3A2A]"
+                    className="block text-xs font-semibold text-[#162B47]"
                   >
                     Message *
                   </label>
@@ -418,11 +422,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     value={values.message}
                     onChange={(e) => handleChange('message', e.target.value)}
                     aria-invalid={Boolean(errors.message)}
-                    placeholder="Your town, roof or pump requirement..."
-                    className={`mt-1.5 w-full rounded-xl border bg-white p-3.5 text-sm text-[#0E3A2A] placeholder:text-[#788E83] focus:outline-none ${
+                    placeholder="Your town, roof, battery or pump requirement..."
+                    className={`mt-1.5 w-full rounded-xl border bg-white p-3.5 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:outline-none ${
                       errors.message
                         ? 'border-red-500 focus:border-red-600'
-                        : 'border-[#0E3A2A]/15 focus:border-[#1B7A4E]'
+                        : 'border-[#162B47]/15 focus:border-[#27A59A]'
                     }`}
                   />
                   {errors.message && (
@@ -439,7 +443,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     disabled={isSubmitting}
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#F2B705] px-6 py-2.5 text-sm font-semibold text-[#082319] transition-colors hover:bg-[#DDA400] disabled:opacity-60"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#F2B035] px-6 py-2.5 text-sm font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D] disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
                     <span>{isSubmitting ? 'Preparing...' : 'Submit Enquiry'}</span>
@@ -453,7 +457,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#0E3A2A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#134C37]"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#162B47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#203E63]"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                     <span>WhatsApp Chat</span>
@@ -471,74 +475,82 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="flex lg:col-span-5"
           >
-            <div className="flex w-full flex-col justify-between rounded-2xl border border-[#0E3A2A]/12 bg-[#0E3A2A] p-6 text-white sm:p-7">
+            <div className="flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#162B47]/12 bg-[#162B47] p-6 text-white sm:p-7">
               <div>
                 <h3 className="font-display text-xl font-bold text-white">Showroom Details</h3>
 
-              <div className="mt-5 space-y-4 text-sm">
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B705]" />
-                  <div>
-                    <a
-                      href={BUSINESS_INFO.phoneHref}
-                      className="font-mono text-base font-semibold text-white hover:text-[#F2B705]"
-                    >
-                      {BUSINESS_INFO.phoneDisplay}
-                    </a>
-                    <p className="text-xs text-white/65">Call &amp; WhatsApp</p>
+                <div className="mt-5 space-y-4 text-sm">
+                  <div className="flex items-start gap-3">
+                    <User className="mt-0.5 h-4 w-4 shrink-0 text-[#3EC0B2]" />
+                    <div>
+                      <p className="font-semibold text-white">{BUSINESS_INFO.contactPerson}</p>
+                      <p className="text-xs text-white/65">Solar &amp; Battery Specialist</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B705]" />
-                  <div>
-                    <p className="font-medium text-white">{BUSINESS_INFO.hoursFull}</p>
+                  <div className="flex items-start gap-3">
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]" />
+                    <div>
+                      <a
+                        href={BUSINESS_INFO.phoneHref}
+                        className="font-mono text-base font-semibold text-white hover:text-[#F2B035]"
+                      >
+                        {BUSINESS_INFO.phoneDisplay}
+                      </a>
+                      <p className="text-xs text-white/65">Call &amp; WhatsApp</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B705]" />
-                  <div>
-                    <p className="leading-relaxed text-white/95">{BUSINESS_INFO.address}</p>
-                    <p className="mt-0.5 text-xs text-white/70">{BUSINESS_INFO.addressNote}</p>
-                    <button
-                      type="button"
-                      onClick={handleCopyAddress}
-                      className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2B705] hover:underline"
-                    >
-                      {copiedAddress ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>Copy address</span>
-                        </>
-                      )}
-                    </button>
+                  <div className="flex items-start gap-3">
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]" />
+                    <div>
+                      <p className="font-medium text-white">{BUSINESS_INFO.hoursFull}</p>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3">
-                  <Star className="mt-0.5 h-4 w-4 shrink-0 fill-[#F2B705] text-[#F2B705]" />
-                  <div>
-                    <p className="font-medium text-white">
-                      {BUSINESS_INFO.rating} · {BUSINESS_INFO.ratingSource}
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-white/70">
-                      {BUSINESS_INFO.ratingNote}
-                    </p>
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B035]" />
+                    <div>
+                      <p className="leading-relaxed text-white/95">{BUSINESS_INFO.address}</p>
+                      <p className="mt-0.5 text-xs text-white/70">{BUSINESS_INFO.addressNote}</p>
+                      <button
+                        type="button"
+                        onClick={handleCopyAddress}
+                        className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#F2B035] hover:underline"
+                      >
+                        {copiedAddress ? (
+                          <>
+                            <Check className="h-3.5 w-3.5" />
+                            <span>Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>Copy address</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Star className="mt-0.5 h-4 w-4 shrink-0 fill-[#F2B035] text-[#F2B035]" />
+                    <div>
+                      <p className="font-medium text-white">
+                        {BUSINESS_INFO.rating} · {BUSINESS_INFO.ratingSource}
+                      </p>
+                      <p className="mt-0.5 text-xs leading-relaxed text-white/70">
+                        {BUSINESS_INFO.ratingNote}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2.5 border-t border-white/15 pt-5">
                 <a
                   href={BUSINESS_INFO.phoneHref}
-                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#F2B705] px-3.5 py-2 text-xs font-semibold text-[#082319] transition-colors hover:bg-[#DDA400]"
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-[#F2B035] px-3.5 py-2 text-xs font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D]"
                 >
                   <Phone className="h-3.5 w-3.5" />
                   <span>Call Now</span>
@@ -549,7 +561,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                 >
-                  <Instagram className="h-3.5 w-3.5 text-[#F2B705]" />
+                  <Instagram className="h-3.5 w-3.5 text-[#F2B035]" />
                   <span>Instagram</span>
                 </a>
                 <a
@@ -558,7 +570,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/20"
                 >
-                  <Video className="h-3.5 w-3.5 text-[#F2B705]" />
+                  <Video className="h-3.5 w-3.5 text-[#F2B035]" />
                   <span>Facebook Promo Clip</span>
                 </a>
               </div>
@@ -572,9 +584,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 overflow-hidden rounded-2xl border border-[#0E3A2A]/12 bg-[#F8FAF7]"
+          className="mt-8 overflow-hidden rounded-2xl border border-[#162B47]/12 bg-[#F4F7FA]"
         >
-          <div className="relative h-[300px] w-full bg-[#E9F4EE] sm:h-[360px]">
+          <div className="relative h-[300px] w-full bg-[#E7F5F3] sm:h-[360px]">
             <iframe
               title="Masimagam Solar & Batteries Location on Google Maps"
               src="https://maps.google.com/maps?q=Masimagam+Solar+%26+Batteries,+No.+22,+Salem+Main+Road,+Opposite+Bus+Stand,+Thottiyam,+Trichy,+Tamil+Nadu+621215&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -585,24 +597,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ prefill }) => {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#0E3A2A]/10 bg-white px-5 py-4 sm:px-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#162B47]/10 bg-white px-5 py-4 sm:px-6">
             <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1B7A4E]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#18756C]" />
               <div>
-                <p className="font-display text-sm font-bold text-[#0E3A2A]">
+                <p className="font-display text-sm font-bold text-[#162B47]">
                   Masimagam Solar &amp; Batteries · Opposite Bus Stand, Thottiyam
                 </p>
-                <p className="text-xs text-[#4D685C]">{BUSINESS_INFO.addressNote}</p>
+                <p className="text-xs text-[#5A708B]">{BUSINESS_INFO.addressNote}</p>
               </div>
             </div>
             <a
               href={BUSINESS_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0E3A2A] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#134C37]"
+              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#162B47] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#203E63]"
             >
               <span>Open in Google Maps</span>
-              <ExternalLink className="h-3.5 w-3.5 text-[#F2B705]" />
+              <ExternalLink className="h-3.5 w-3.5 text-[#F2B035]" />
             </a>
           </div>
         </motion.div>

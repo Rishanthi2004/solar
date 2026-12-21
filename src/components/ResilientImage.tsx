@@ -21,12 +21,12 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#E9F4EE] via-[#F4F8F5] to-[#E3EDE6] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#E7F5F3] via-[#F4F7FA] to-[#E6EEF7] p-6 text-center ${className}`}
       >
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E3A2A]/10 text-[#0E3A2A]">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#162B47]/10 text-[#162B47]">
           <SunMedium className="h-6 w-6" />
         </div>
-        <p className="font-display text-sm font-semibold text-[#0E3A2A]">{fallbackTitle}</p>
+        <p className="font-display text-sm font-semibold text-[#162B47]">{fallbackTitle}</p>
       </div>
     );
   }

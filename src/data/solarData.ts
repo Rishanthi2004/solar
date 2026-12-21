@@ -1,6 +1,9 @@
 export const BUSINESS_INFO = {
   name: 'Masimagam Solar & Batteries',
   shortName: 'Masimagam Solar',
+  tagline: 'Three Solutions. One Trusted Name.',
+  dealsIn: 'Solar Sales & Service · Battery Sales & Service',
+  contactPerson: 'C. Janarthanam B.E',
   overview:
     'Masimagam Solar & Batteries is a solar energy equipment supplier opposite the bus stand in Thottiyam, Trichy district, Tamil Nadu, offering multi-brand solar panels, batteries, on-grid/off-grid systems, solar pump sets, and mini/major solar projects.',
   phoneDisplay: '080567 89372',
@@ -8,7 +11,8 @@ export const BUSINESS_INFO = {
   whatsappNumber: '918056789372',
   address:
     'No. 22, Bus Stand, Salem Main Road, opposite Bus Stand, Thottiyam, Trichy, Tamil Nadu 621215',
-  addressNote: 'About a 12-minute drive from N.Pudupatti',
+  cardLandmark: 'Opposite Matha School, Salem Main Road, Thottiyam – 621 215',
+  addressNote: 'About a 12-minute drive from N.Pudupatti · Card lists Opposite Matha School',
   shortAddress: 'No. 22, Bus Stand, Salem Main Road, Thottiyam, Trichy 621215',
   hours: '8:00 AM – 9:00 PM',
   hoursFull: 'Monday–Sunday, 8:00 AM–9:00 PM',
@@ -16,6 +20,25 @@ export const BUSINESS_INFO = {
   ratingSource: '1 review on Google',
   ratingNote:
     'Note: third-party directories can show different scores, so confirm current availability directly.',
+  brands: [
+    'Exide',
+    'Eastman',
+    'UTL',
+    'Amaron',
+    'Luminous',
+    'V-Guard',
+    'SF Sonic Batteries',
+    'Torque',
+  ],
+  services: [
+    'Solar System',
+    'Battery',
+    'UPS (Online/Offline)',
+    'On Grid / Off Grid',
+    'DC Home / RO',
+    'CCTV Installation',
+    'Solar Pump Set',
+  ],
   instagramUrl: 'https://www.instagram.com/masimagamsolarbatteries/',
   facebookVideoUrl:
     'https://www.facebook.com/search/videos/?q=Masi%20Magam%20Solar%20Thottiyam',

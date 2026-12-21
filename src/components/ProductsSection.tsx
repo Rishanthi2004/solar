@@ -68,18 +68,18 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
   };
 
   return (
-    <section id="products" className="bg-[#F8FAF7] py-12 sm:py-20 lg:py-24">
+    <section id="products" className="bg-[#F4F7FA] py-12 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-4 sm:gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-[#1B7A4E] sm:text-sm">
+            <p className="text-xs font-semibold tracking-wide text-[#18756C] sm:text-sm">
               Products
             </p>
-            <h2 className="text-balance mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0E3A2A] sm:mt-2 sm:text-4xl">
+            <h2 className="text-balance mt-1.5 font-display text-2xl font-bold tracking-tight text-[#162B47] sm:mt-2 sm:text-4xl">
               Solar Equipment
             </h2>
-            <p className="mt-1.5 hidden text-sm text-[#4D685C] sm:block">
+            <p className="mt-1.5 hidden text-sm text-[#5A708B] sm:block">
               Sample specifications shown — enquire for exact models and pricing.
             </p>
           </div>
@@ -90,7 +90,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             </label>
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4D685C]"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A708B]"
             />
             <input
               id="product-search"
@@ -98,14 +98,14 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search products..."
-              className="min-h-[42px] w-full rounded-xl border border-[#0E3A2A]/15 bg-white pl-10 pr-9 text-sm text-[#0E3A2A] placeholder:text-[#6D8579] focus:border-[#1B7A4E] focus:outline-none sm:min-h-[44px]"
+              className="min-h-[42px] w-full rounded-xl border border-[#162B47]/15 bg-white pl-10 pr-9 text-sm text-[#162B47] placeholder:text-[#6E839B] focus:border-[#27A59A] focus:outline-none sm:min-h-[44px]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#4D685C] hover:bg-[#F8FAF7] hover:text-[#0E3A2A]"
+                className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#5A708B] hover:bg-[#F4F7FA] hover:text-[#162B47]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -117,7 +117,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
         <div
           role="tablist"
           aria-label="Filter products by category"
-          className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl border border-[#0E3A2A]/10 bg-white p-1.5 sm:mt-7 sm:flex-wrap sm:overflow-visible"
+          className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl border border-[#162B47]/10 bg-white p-1.5 sm:mt-7 sm:flex-wrap sm:overflow-visible"
         >
           {(['All', ...PRODUCT_CATEGORIES] as const).map((category) => {
             const isSelected = selectedCategory === category;
@@ -140,14 +140,14 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 aria-selected={isSelected}
                 onClick={() => handleCategorySelect(category)}
                 className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-sm ${
-                  isSelected ? 'text-white' : 'text-[#3A5448] hover:text-[#0E3A2A]'
+                  isSelected ? 'text-white' : 'text-[#435B78] hover:text-[#162B47]'
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId="product-category-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-[#0E3A2A]"
+                    className="absolute inset-0 rounded-lg bg-[#162B47]"
                   />
                 )}
                 <span className="relative z-10 sm:hidden">{mobileLabel}</span>
@@ -167,22 +167,22 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               {[1, 2, 3, 4].map((slot) => (
                 <div
                   key={slot}
-                  className="h-[230px] animate-pulse rounded-xl border border-[#0E3A2A]/10 bg-white p-3 sm:h-[380px] sm:rounded-2xl sm:p-5"
+                  className="h-[230px] animate-pulse rounded-xl border border-[#162B47]/10 bg-white p-3 sm:h-[380px] sm:rounded-2xl sm:p-5"
                 >
-                  <div className="aspect-square w-full rounded-lg bg-[#E9F4EE] sm:aspect-4/3 sm:rounded-xl" />
-                  <div className="mt-3 h-4 w-3/4 rounded bg-[#E9F4EE] sm:mt-5 sm:h-5" />
+                  <div className="aspect-square w-full rounded-lg bg-[#E7F5F3] sm:aspect-4/3 sm:rounded-xl" />
+                  <div className="mt-3 h-4 w-3/4 rounded bg-[#E7F5F3] sm:mt-5 sm:h-5" />
                 </div>
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="rounded-2xl border border-[#0E3A2A]/10 bg-white px-6 py-10 text-center sm:py-12">
-              <p className="font-display text-base font-semibold text-[#0E3A2A] sm:text-lg">
+            <div className="rounded-2xl border border-[#162B47]/10 bg-white px-6 py-10 text-center sm:py-12">
+              <p className="font-display text-base font-semibold text-[#162B47] sm:text-lg">
                 No matching solar products found
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#0E3A2A] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#134C37]"
+                className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#162B47] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#203E63]"
               >
                 Reset Filters
               </button>
@@ -211,14 +211,14 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                         delay: index * 0.04,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#0E3A2A]/10 bg-white transition-shadow duration-200 hover:shadow-lg sm:rounded-2xl"
+                      className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#162B47]/10 bg-white transition-shadow duration-200 hover:shadow-lg sm:rounded-2xl"
                     >
                       <button
                         type="button"
                         onClick={() => setActiveProduct(product)}
-                        className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#1B7A4E]"
+                        className="flex flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#27A59A]"
                       >
-                        <div className="relative aspect-square w-full overflow-hidden bg-[#F1F5F2] sm:aspect-4/3">
+                        <div className="relative aspect-square w-full overflow-hidden bg-[#EEF3F8] sm:aspect-4/3">
                           {product.image ? (
                             <ResilientImage
                               src={product.image}
@@ -235,29 +235,29 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                         </div>
 
                         <div className="p-3 sm:p-6">
-                          <div className="hidden items-center gap-2 text-xs text-[#4D685C] sm:flex">
-                            <span className="font-medium text-[#1B7A4E]">
+                          <div className="hidden items-center gap-2 text-xs text-[#5A708B] sm:flex">
+                            <span className="font-medium text-[#18756C]">
                               {product.category}
                             </span>
                             <span aria-hidden="true">·</span>
                             <span>Sample</span>
                           </div>
 
-                          <h3 className="line-clamp-2 font-display text-xs font-bold leading-snug text-[#0E3A2A] sm:mt-1.5 sm:text-xl">
+                          <h3 className="line-clamp-2 font-display text-xs font-bold leading-snug text-[#162B47] sm:mt-1.5 sm:text-xl">
                             {product.name}
                           </h3>
-                          <p className="mt-1.5 hidden text-sm leading-relaxed text-[#3A5448] sm:block">
+                          <p className="mt-1.5 hidden text-sm leading-relaxed text-[#435B78] sm:block">
                             {product.shortDescription}
                           </p>
                         </div>
                       </button>
 
-                      <div className="flex items-center gap-1.5 border-t border-[#0E3A2A]/8 bg-[#F8FAF7]/70 p-2 sm:gap-2.5 sm:px-6 sm:py-3.5">
+                      <div className="flex items-center gap-1.5 border-t border-[#162B47]/8 bg-[#F4F7FA]/75 p-2 sm:gap-2.5 sm:px-6 sm:py-3.5">
                         <motion.button
                           type="button"
                           whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                           onClick={() => setActiveProduct(product)}
-                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[#0E3A2A]/18 bg-white px-2 py-1.5 text-[11px] font-semibold text-[#0E3A2A] transition-colors hover:border-[#0E3A2A]/35 hover:bg-[#F8FAF7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B7A4E] sm:min-h-[42px] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs"
+                          className="inline-flex min-h-[36px] flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-[#162B47]/18 bg-white px-2 py-1.5 text-[11px] font-semibold text-[#162B47] transition-colors hover:border-[#27A59A]/60 hover:bg-[#F4F7FA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#27A59A] sm:min-h-[42px] sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs"
                         >
                           <Eye className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                           <span className="sm:hidden">Details</span>
@@ -270,7 +270,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Enquire about ${product.name} on WhatsApp`}
-                          className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#0E3A2A] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#134C37] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705] sm:min-h-[42px] sm:flex-1 sm:px-3.5 sm:py-2"
+                          className="inline-flex min-h-[36px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#162B47] px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#203E63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035] sm:min-h-[42px] sm:flex-1 sm:px-3.5 sm:py-2"
                         >
                           <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
                           <span className="hidden sm:inline">WhatsApp</span>
@@ -293,7 +293,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveProduct(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#071E15]/75 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2038]/75 p-4 backdrop-blur-xs"
             role="dialog"
             aria-modal="true"
             aria-labelledby="product-modal-title"
@@ -310,12 +310,12 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                 type="button"
                 onClick={() => setActiveProduct(null)}
                 aria-label="Close product details"
-                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-white/90 text-[#0E3A2A] shadow-sm transition-colors hover:bg-[#F8FAF7]"
+                className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-lg bg-white/90 text-[#162B47] shadow-sm transition-colors hover:bg-[#F4F7FA]"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <div className="aspect-16/10 w-full overflow-hidden bg-[#F1F5F2]">
+              <div className="aspect-16/10 w-full overflow-hidden bg-[#EEF3F8]">
                 {activeProduct.image ? (
                   <ResilientImage
                     src={activeProduct.image}
@@ -332,39 +332,39 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
               </div>
 
               <div className="p-6 sm:p-8">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#4D685C]">
-                  <span className="font-semibold text-[#1B7A4E]">{activeProduct.category}</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A708B]">
+                  <span className="font-semibold text-[#18756C]">{activeProduct.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeProduct.specNote}</span>
                 </div>
 
                 <h3
                   id="product-modal-title"
-                  className="mt-2 font-display text-2xl font-bold text-[#0E3A2A]"
+                  className="mt-2 font-display text-2xl font-bold text-[#162B47]"
                 >
                   {activeProduct.name}
                 </h3>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-[#3A5448]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#435B78]">
                   {activeProduct.fullDescription}
                 </p>
 
-                <div className="mt-5 rounded-xl border border-[#0E3A2A]/10 bg-[#F8FAF7] p-4 sm:p-5">
-                  <dl className="divide-y divide-[#0E3A2A]/10 text-sm">
+                <div className="mt-5 rounded-xl border border-[#162B47]/10 bg-[#F4F7FA] p-4 sm:p-5">
+                  <dl className="divide-y divide-[#162B47]/10 text-sm">
                     {activeProduct.sampleSpecs.map((spec) => (
                       <div
                         key={spec.label}
                         className="flex flex-col justify-between gap-1 py-2 sm:flex-row sm:items-center"
                       >
-                        <dt className="text-[#4D685C]">{spec.label}</dt>
-                        <dd className="font-medium text-[#0E3A2A]">{spec.value}</dd>
+                        <dt className="text-[#5A708B]">{spec.label}</dt>
+                        <dd className="font-medium text-[#162B47]">{spec.value}</dd>
                       </div>
                     ))}
                   </dl>
                 </div>
 
-                <p className="mt-4 text-xs text-[#4D685C]">
-                  <span className="font-semibold text-[#0E3A2A]">Applications: </span>
+                <p className="mt-4 text-xs text-[#5A708B]">
+                  <span className="font-semibold text-[#162B47]">Applications: </span>
                   {activeProduct.applications.join(' · ')}
                 </p>
 
@@ -376,7 +376,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                       setActiveProduct(null);
                       onEnquireProduct(prod);
                     }}
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#082319] transition-colors hover:bg-[#DDA400]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center rounded-lg bg-[#F2B035] px-5 py-2.5 text-sm font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D]"
                   >
                     Request Quote
                   </button>
@@ -386,7 +386,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#0E3A2A] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#134C37]"
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#162B47] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#203E63]"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                     <span>Enquire on WhatsApp</span>

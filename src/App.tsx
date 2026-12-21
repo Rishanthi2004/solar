@@ -48,7 +48,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#F8FAF7] text-[#0D2118]">
+      <div className="min-h-screen bg-[#F4F7FA] text-[#162B47]">
         <Navbar />
 
         <main>

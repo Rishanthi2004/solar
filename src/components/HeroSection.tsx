@@ -31,7 +31,7 @@ export const HeroSection: React.FC = () => {
     <section
       id="home"
       ref={containerRef}
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#082319] pt-16 text-white"
+      className="relative flex min-h-screen items-center overflow-hidden bg-[#0F2038] pt-16 text-white"
     >
       {/* Parallax Background Imagery */}
       <motion.div
@@ -46,22 +46,30 @@ export const HeroSection: React.FC = () => {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#071E15]/92 via-[#0B2E21]/70 to-[#071E15]/42"
+          className="absolute inset-0 bg-gradient-to-r from-[#0F2038]/92 via-[#162B47]/74 to-[#162B47]/40"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#071E15]/80 via-transparent to-[#071E15]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[#0F2038]/82 via-transparent to-[#0F2038]/35"
         />
       </motion.div>
 
-      {/* Ambient Breathing Solar Glow */}
+      {/* Ambient Breathing Solar Glow (Amber + Teal echoes of the logo) */}
       {!shouldReduceMotion && (
-        <motion.div
-          aria-hidden="true"
-          animate={{ scale: [1, 1.12, 1], opacity: [0.22, 0.38, 0.22] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none absolute -right-24 -top-16 z-0 h-[460px] w-[460px] rounded-full bg-[#F2B705]/20 blur-3xl"
-        />
+        <>
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [1, 1.12, 1], opacity: [0.22, 0.36, 0.22] }}
+            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -right-24 -top-16 z-0 h-[460px] w-[460px] rounded-full bg-[#F2B035]/22 blur-3xl"
+          />
+          <motion.div
+            aria-hidden="true"
+            animate={{ scale: [1, 1.08, 1], opacity: [0.16, 0.28, 0.16] }}
+            transition={{ duration: 9, delay: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="pointer-events-none absolute -bottom-24 left-12 z-0 h-[380px] w-[380px] rounded-full bg-[#27A59A]/22 blur-3xl"
+          />
+        </>
       )}
 
       {/* Dual Counter-Rotating Solar Orbital Rings */}
@@ -70,18 +78,18 @@ export const HeroSection: React.FC = () => {
         viewBox="0 0 600 600"
         animate={shouldReduceMotion ? undefined : { rotate: 360 }}
         transition={{ duration: 95, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute -right-32 top-12 z-0 h-[520px] w-[520px] opacity-25 md:-right-16 md:h-[650px] md:w-[650px]"
+        className="pointer-events-none absolute -right-32 top-12 z-0 h-[520px] w-[520px] opacity-28 md:-right-16 md:h-[650px] md:w-[650px]"
       >
         <circle
           cx="300"
           cy="300"
           r="245"
           fill="none"
-          stroke="#F2B705"
+          stroke="#F2B035"
           strokeWidth="1.2"
           strokeDasharray="8 12"
         />
-        <circle cx="300" cy="55" r="4" fill="#F2B705" />
+        <circle cx="300" cy="55" r="4" fill="#F2B035" />
       </motion.svg>
 
       <motion.svg
@@ -89,18 +97,18 @@ export const HeroSection: React.FC = () => {
         viewBox="0 0 600 600"
         animate={shouldReduceMotion ? undefined : { rotate: -360 }}
         transition={{ duration: 68, repeat: Infinity, ease: 'linear' }}
-        className="pointer-events-none absolute -right-32 top-12 z-0 h-[520px] w-[520px] opacity-20 md:-right-16 md:h-[650px] md:w-[650px]"
+        className="pointer-events-none absolute -right-32 top-12 z-0 h-[520px] w-[520px] opacity-28 md:-right-16 md:h-[650px] md:w-[650px]"
       >
         <circle
           cx="300"
           cy="300"
           r="180"
           fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="0.9"
+          stroke="#3EC0B2"
+          strokeWidth="1"
           strokeDasharray="3 9"
         />
-        <circle cx="480" cy="300" r="3.5" fill="#FFFFFF" />
+        <circle cx="480" cy="300" r="3.5" fill="#3EC0B2" />
       </motion.svg>
 
       {/* Main Content */}
@@ -113,9 +121,9 @@ export const HeroSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, x: -14 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-5 text-sm font-medium tracking-wide text-[#F2B705]"
+            className="mb-5 text-sm font-medium tracking-wide text-[#F2B035]"
           >
-            Thottiyam, Trichy · Open {BUSINESS_INFO.hours}
+            {BUSINESS_INFO.tagline} · Thottiyam, Trichy
           </motion.p>
 
           {/* Word-by-word kinetic headline reveal */}
@@ -130,7 +138,7 @@ export const HeroSection: React.FC = () => {
                     delay: 0.08 + idx * 0.08,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className={`inline-block ${word === 'Naturally.' ? 'text-[#F2B705]' : ''}`}
+                  className={`inline-block ${word === 'Naturally.' ? 'text-[#F2B035]' : ''}`}
                 >
                   {word}
                 </motion.span>
@@ -160,7 +168,7 @@ export const HeroSection: React.FC = () => {
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 360, damping: 22 }}
               onClick={() => scrollToSection('solutions')}
-              className="group inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B705] px-6 py-3 text-sm font-semibold text-[#082319] shadow-lg shadow-[#F2B705]/15 transition-colors hover:bg-[#DDA400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705]"
+              className="group inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B035] px-6 py-3 text-sm font-semibold text-[#0F2038] shadow-lg shadow-[#F2B035]/20 transition-colors hover:bg-[#E89B2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035]"
             >
               <span>Explore Solutions</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -172,9 +180,9 @@ export const HeroSection: React.FC = () => {
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 360, damping: 22 }}
               onClick={() => scrollToSection('contact')}
-              className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-white/55 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[48px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg border border-white/30 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors hover:border-[#3EC0B2]/70 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <PhoneCall className="h-4 w-4 text-[#F2B705]" />
+              <PhoneCall className="h-4 w-4 text-[#F2B035]" />
               <span>Contact Us</span>
             </motion.button>
           </motion.div>
@@ -188,7 +196,7 @@ export const HeroSection: React.FC = () => {
         aria-label="Scroll to About Us section"
         animate={shouldReduceMotion ? undefined : { y: [0, 8, 0] }}
         transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs font-medium text-white/75 transition-colors hover:text-[#F2B705] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2B705]"
+        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-xs font-medium text-white/75 transition-colors hover:text-[#F2B035] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F2B035]"
       >
         <span>Scroll</span>
         <ArrowDown className="h-4 w-4" />

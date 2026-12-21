@@ -32,12 +32,12 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
   };
 
   return (
-    <section id="solutions" className="bg-[#0E3A2A] py-16 text-white sm:py-20 lg:py-24">
+    <section id="solutions" className="bg-[#162B47] py-16 text-white sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header & Sliding Tab Switcher */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="text-sm font-semibold tracking-wide text-[#F2B705]">
+            <p className="text-sm font-semibold tracking-wide text-[#F2B035]">
               Solar Solutions
             </p>
             <h2 className="text-balance mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -60,15 +60,15 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveId(solution.id)}
-                  className={`relative inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705] sm:text-sm ${
-                    isSelected ? 'text-[#082319]' : 'text-white/80 hover:text-white'
+                  className={`relative inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035] sm:text-sm ${
+                    isSelected ? 'text-[#0F2038]' : 'text-white/82 hover:text-white'
                   }`}
                 >
                   {isSelected && (
                     <motion.span
                       layoutId="solution-tab-pill"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-lg bg-[#F2B705]"
+                      className="absolute inset-0 rounded-lg bg-[#F2B035]"
                     />
                   )}
                   <Icon className="relative z-10 h-4 w-4" />
@@ -80,7 +80,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
         </div>
 
         {/* Active Spotlight Card */}
-        <div className="mt-9 overflow-hidden rounded-2xl border border-white/12 bg-[#134C37]/55">
+        <div className="mt-9 overflow-hidden rounded-2xl border border-white/12 bg-[#203E63]/65">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeSolution.id}
@@ -91,7 +91,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
               className="grid grid-cols-1 items-stretch lg:grid-cols-12"
             >
               {/* Imagery / Visual Panel */}
-              <div className="relative min-h-[260px] overflow-hidden bg-[#082319] lg:col-span-6 lg:min-h-[380px]">
+              <div className="relative min-h-[260px] overflow-hidden bg-[#0F2038] lg:col-span-6 lg:min-h-[380px]">
                 {activeSolution.image ? (
                   <motion.div
                     initial={shouldReduceMotion ? false : { scale: 1.06 }}
@@ -131,16 +131,16 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
                         initial={shouldReduceMotion ? false : { opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.3, delay: 0.08 + idx * 0.06 }}
-                        className="flex items-start gap-2.5 text-sm text-white/90"
+                        className="flex items-start gap-2.5 text-sm text-white/92"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#F2B705]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#3EC0B2]" />
                         <span>{benefit}</span>
                       </motion.li>
                     ))}
                   </ul>
 
-                  <p className="mt-6 border-t border-white/12 pt-4 text-xs text-white/75 sm:text-sm">
-                    <span className="font-semibold text-[#F2B705]">Applications: </span>
+                  <p className="mt-6 border-t border-white/15 pt-4 text-xs text-white/75 sm:text-sm">
+                    <span className="font-semibold text-[#F2B035]">Applications: </span>
                     {activeSolution.applications.join(' · ')}
                   </p>
                 </div>
@@ -151,7 +151,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({ onEnquireSol
                     whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
                     whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
                     onClick={() => handleEnquire(activeSolution)}
-                    className="group inline-flex min-h-[46px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B705] px-5 py-2.5 text-sm font-semibold text-[#082319] transition-colors hover:bg-[#DDA400] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B705]"
+                    className="group inline-flex min-h-[46px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg bg-[#F2B035] px-5 py-2.5 text-sm font-semibold text-[#0F2038] transition-colors hover:bg-[#E89B2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F2B035]"
                   >
                     <span>Enquire About {activeSolution.shortLabel} Solar</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />

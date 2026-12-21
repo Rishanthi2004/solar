@@ -41,7 +41,7 @@ export const SystemDiagramVisual: React.FC<SystemDiagramVisualProps> = ({
 
   return (
     <div
-      className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0D3224] via-[#114432] to-[#082218] p-6 text-white ${className}`}
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#162B47] via-[#203E63] to-[#0F2038] p-6 text-white ${className}`}
     >
       <svg
         viewBox="0 0 400 220"
@@ -54,12 +54,12 @@ export const SystemDiagramVisual: React.FC<SystemDiagramVisualProps> = ({
           </pattern>
         </defs>
         <rect width="400" height="220" fill={`url(#grid-${variant})`} />
-        <circle cx="340" cy="42" r="56" fill="none" stroke="#F2B705" strokeWidth="1" strokeDasharray="4 4" />
-        <circle cx="340" cy="42" r="22" fill="#F2B705" fillOpacity="0.22" />
+        <circle cx="340" cy="42" r="56" fill="none" stroke="#F2B035" strokeWidth="1" strokeDasharray="4 4" />
+        <circle cx="340" cy="42" r="22" fill="#F2B035" fillOpacity="0.22" />
       </svg>
 
       <div className="relative z-10 flex items-center justify-between">
-        <span className="font-mono text-[11px] tracking-wide text-[#F2B705]">
+        <span className="font-mono text-[11px] tracking-wide text-[#F2B035]">
           SYSTEM SCHEMATIC
         </span>
         <span className="font-mono text-[11px] text-white/60">
@@ -79,7 +79,7 @@ export const SystemDiagramVisual: React.FC<SystemDiagramVisualProps> = ({
               {index < 2 && (
                 <div
                   aria-hidden="true"
-                  className="mt-2 hidden sm:block font-mono text-[10px] text-[#F2B705]"
+                  className="mt-2 hidden sm:block font-mono text-[10px] text-[#3EC0B2]"
                 >
                   Flow {index + 1} →
                 </div>
