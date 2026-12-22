@@ -11,6 +11,7 @@ const QUICK_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/products', label: 'Products' },
+  { href: '/price-list', label: 'Price List' },
   { href: '/services', label: 'Services' },
   { href: '/solutions', label: 'Solar Solutions' },
   { href: '/battery-calculator', label: 'Battery Calculator' },
