@@ -61,7 +61,7 @@ export const ProductsSection: React.FC = () => {
     setActiveProduct(null);
     const params = new URLSearchParams({
       system: product.systemTypeOption,
-      message: `Hello MASIMAGAM SOLAR AND BATTERY, I am interested in ${product.name} (${product.category}). Please share available models, sizing guidance, and pricing.`,
+      message: `Hello Masimagam Solar & Batteries, I would like to know more about ${product.name} (${product.category}). Please share the product details and availability.`,
     });
     router.push(`/contact?${params.toString()}`);
   };
@@ -268,7 +268,7 @@ export const ProductsSection: React.FC = () => {
                   </button>
                   <a
                     href={buildWhatsAppUrl(
-                      `Hello MASIMAGAM SOLAR AND BATTERY, please share available options and pricing for ${activeProduct.name} (${activeProduct.category}).`
+                      `Hello Masimagam Solar & Batteries, I would like to know more about ${activeProduct.name} (${activeProduct.category}). Please share the product details and availability.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"

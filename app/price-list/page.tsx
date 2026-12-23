@@ -1,24 +1,24 @@
 import type { Metadata } from 'next';
+import { BrandCatalogue } from '@/src/components/BrandCatalogue';
 import { PageHeader } from '@/src/components/PageHeader';
-import { PriceCatalogue } from '@/src/components/PriceCatalogue';
 
 export const metadata: Metadata = {
-  title: 'Battery & Inverter Price List | MASIMAGAM SOLAR AND BATTERY',
+  title: 'Battery & Inverter Catalogue | MASIMAGAM SOLAR AND BATTERY',
   description:
-    'Check available Eastman and V-Guard battery, lithium battery, inverter, and solar panel models, capacities, warranties, and prices.',
+    'Check available Eastman and V-Guard battery, lithium battery, inverter, and solar panel models, capacities, voltages and warranty details.',
 };
 
-export default function PriceListPage() {
+export default function CatalogueAliasPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Price Catalogue"
-        title="Battery & Inverter Price List"
-        description="Check available models, capacities and prices."
-        breadcrumb="Price List"
+        eyebrow="Model Catalogue"
+        title="Battery & Inverter Catalogue"
+        description="Check available models, capacities, voltages and warranty information."
+        breadcrumb="Model Catalogue"
       />
 
-      <PriceCatalogue />
+      <BrandCatalogue />
     </>
   );
 }

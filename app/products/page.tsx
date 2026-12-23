@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { BrandCatalogue } from '@/src/components/BrandCatalogue';
 import { PageHeader } from '@/src/components/PageHeader';
 import { ProductsSection } from '@/src/components/ProductsSection';
 
 export const metadata: Metadata = {
   title: 'Products Catalogue | MASIMAGAM SOLAR AND BATTERY',
   description:
-    'Browse Solar Panels, Batteries, Lithium Batteries, Solar Inverters, UPS Systems, On-grid & Off-grid Systems, and Solar Pump Sets.',
+    'Browse Eastman and V-Guard batteries, lithium batteries, solar inverters, UPS systems, solar panels, on-grid & off-grid setups, and solar pump sets.',
 };
 
 export default function ProductsPage() {
@@ -15,7 +16,7 @@ export default function ProductsPage() {
       <PageHeader
         eyebrow="Products"
         title="Solar, Battery & Power Products"
-        description="Browse solar panels, batteries, lithium batteries, inverters, UPS systems, on-grid & off-grid setups and solar pump sets."
+        description="Explore all product categories and compare Eastman and V-Guard models, capacities, voltages and warranty details."
         breadcrumb="Products"
       />
 
@@ -28,6 +29,8 @@ export default function ProductsPage() {
       >
         <ProductsSection />
       </Suspense>
+
+      <BrandCatalogue />
     </>
   );
 }

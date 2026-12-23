@@ -1,64 +1,57 @@
-export type PriceBrand = 'Eastman' | 'V-Guard';
+export type CatalogueBrand = 'Eastman' | 'V-Guard';
 
-export type PriceCategory =
+export type CatalogueCategory =
   | 'Batteries'
   | 'Lithium Batteries'
   | 'Inverters'
   | 'Solar Panels';
 
-export interface PriceListItem {
+export interface CatalogueItem {
   id: string;
-  brand: PriceBrand;
-  category: PriceCategory;
+  brand: CatalogueBrand;
+  category: CatalogueCategory;
   series: string;
   model: string;
-  /** Displayed specification column: Capacity (e.g. '120 Ah', '50 Wp'), VA ('750 VA'), Voltage ('12V'), or Type ('Tall Tubular'). */
-  specPrimary: string;
-  /** Optional secondary spec note (e.g. '12.8V 100Ah' or '750 VA'). */
-  specSecondary?: string;
-  /** Normalized battery Ah for capacity filtering when available. */
+  /** Battery type (e.g. 'Semi Tall', 'Tall Tubular', 'Lithium-ion') or inverter rating ('750 VA'). */
+  specPrimary?: string;
+  /** Capacity display string when available (e.g. '120 Ah', '50 Wp', '100 Ah'). */
+  capacityDisplay?: string;
+  /** Numeric battery capacity in Ah for capacity filtering. */
   capacityAh?: number;
+  /** Operating voltage when specified (e.g. '12V', '12.8V', '24V', '36V', '48V'). */
+  voltage?: string;
+  /** Exact warranty text from the manufacturer sheet. */
   warranty?: string;
-  /** Exact formatted price string when published in the supplied price list. */
-  priceDisplay?: string;
-  /** Numeric price for sorting low-to-high / high-to-low. */
-  priceNumeric?: number;
+  /** Representative realistic product photo path. */
+  image: string;
 }
 
-export const PRICE_BRANDS: PriceBrand[] = ['Eastman', 'V-Guard'];
+export const CATALOGUE_BRANDS: CatalogueBrand[] = ['Eastman', 'V-Guard'];
 
-export const PRICE_CATEGORIES: PriceCategory[] = [
+export const CATALOGUE_CATEGORIES: CatalogueCategory[] = [
   'Batteries',
   'Lithium Batteries',
   'Inverters',
   'Solar Panels',
 ];
 
-export const PRICE_LIST_META = {
-  eastmanDate: '01 December 2026',
-  vguardEffectiveDate: '20 December 2026',
-  vguardTerms: [
-    'Additional discount may be available for volume quantities.',
-    'Prices are inclusive of GST.',
-    'Additional warranty through the Rishta App may be available at extra cost.',
-  ],
-  disclaimer:
-    'Prices and stock availability may change. Please contact us to confirm the latest price before purchasing.',
-} as const;
+const IMG_BATTERY = '/images/product_solar_battery_1797587190408.jpg';
+const IMG_LITHIUM = '/images/about_solar_engineering_1797587188974.jpg';
+const IMG_INVERTER = '/images/product_solar_inverter_1797587191754.jpg';
+const IMG_PANEL = '/images/product_solar_panel_1797587191839.jpg';
 
-export const PRICE_LIST_ITEMS: PriceListItem[] = [
+export const CATALOGUE_ITEMS: CatalogueItem[] = [
   // ================= EASTMAN BATTERIES =================
   {
     id: 'eastman-ec15048st',
     brand: 'Eastman',
     category: 'Batteries',
-    series: 'City Max Series',
+    series: 'City Max',
     model: 'EC15048ST',
-    specPrimary: '120 Ah',
+    capacityDisplay: '120 Ah',
     capacityAh: 120,
     warranty: '24+24 months',
-    priceDisplay: '₹7,950',
-    priceNumeric: 7950,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-emss100048tt',
@@ -66,11 +59,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Smart Series',
     model: 'EMSS100048TT',
-    specPrimary: '100 Ah',
+    capacityDisplay: '100 Ah',
     capacityAh: 100,
     warranty: '24+24 months',
-    priceDisplay: '₹8,960',
-    priceNumeric: 8960,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-emss140072stt',
@@ -78,11 +70,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Smart Series',
     model: 'EMSS140072STT',
-    specPrimary: '120 Ah',
+    capacityDisplay: '120 Ah',
     capacityAh: 120,
     warranty: '36+36 months',
-    priceDisplay: '₹9,670',
-    priceNumeric: 9670,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-emss150060tt',
@@ -90,11 +81,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Smart Series',
     model: 'EMSS150060TT',
-    specPrimary: '150 Ah',
+    capacityDisplay: '150 Ah',
     capacityAh: 150,
     warranty: '36+24 months',
-    priceDisplay: '₹10,990',
-    priceNumeric: 10990,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-emss160060tt',
@@ -102,11 +92,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Smart Series',
     model: 'EMSS160060TT',
-    specPrimary: '160 Ah',
+    capacityDisplay: '160 Ah',
     capacityAh: 160,
     warranty: '36+24 months',
-    priceDisplay: '₹11,750',
-    priceNumeric: 11750,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-emss200060tt',
@@ -114,11 +103,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Smart Series',
     model: 'EMSS200060TT',
-    specPrimary: '200 Ah',
+    capacityDisplay: '200 Ah',
     capacityAh: 200,
     warranty: '36+24 months',
-    priceDisplay: '₹14,950',
-    priceNumeric: 14950,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-ed2300tt',
@@ -126,11 +114,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Dawn Series',
     model: 'ED2300TT',
-    specPrimary: '200 Ah',
+    capacityDisplay: '200 Ah',
     capacityAh: 200,
     warranty: '36+36 months',
-    priceDisplay: '₹15,650',
-    priceNumeric: 15650,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-em25060tt',
@@ -138,11 +125,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Regular Series',
     model: 'EM25060TT',
-    specPrimary: '250 Ah',
+    capacityDisplay: '250 Ah',
     capacityAh: 250,
     warranty: '36+24 months',
-    priceDisplay: '₹19,250',
-    priceNumeric: 19250,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-em300p',
@@ -150,11 +136,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Regular Series',
     model: 'EM300P',
-    specPrimary: '300 Ah',
+    capacityDisplay: '300 Ah',
     capacityAh: 300,
     warranty: '60+60 months',
-    priceDisplay: '₹27,790',
-    priceNumeric: 27790,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-em400p',
@@ -162,11 +147,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Regular Series',
     model: 'EM400P',
-    specPrimary: '400 Ah',
+    capacityDisplay: '400 Ah',
     capacityAh: 400,
     warranty: '60+60 months',
-    priceDisplay: '₹36,200',
-    priceNumeric: 36200,
+    image: IMG_BATTERY,
   },
   {
     id: 'eastman-em15048jst',
@@ -174,11 +158,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Batteries',
     series: 'Special Series',
     model: 'EM15048JST',
-    specPrimary: '150 Ah',
+    capacityDisplay: '150 Ah',
     capacityAh: 150,
     warranty: '24+24 months',
-    priceDisplay: '₹10,300',
-    priceNumeric: 10300,
+    image: IMG_BATTERY,
   },
 
   // ================= EASTMAN SOLAR PANEL =================
@@ -188,9 +171,8 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Solar Panels',
     series: 'Eastman Solar Panel',
     model: 'Eastman Solar Panel',
-    specPrimary: '50 Wp',
-    priceDisplay: '₹1,650',
-    priceNumeric: 1650,
+    capacityDisplay: '50 Wp',
+    image: IMG_PANEL,
   },
 
   // ================= EASTMAN INVERTERS =================
@@ -201,9 +183,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Wattrix Model',
     model: 'WATTRIX 750/12V',
     specPrimary: '750 VA',
+    voltage: '12V',
     warranty: '36 months',
-    priceDisplay: '₹3,950',
-    priceNumeric: 3950,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-spark-1150',
@@ -212,9 +194,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Spark Model',
     model: 'SINO SPARK 1150/12V',
     specPrimary: '850 VA',
+    voltage: '12V',
     warranty: '36 months',
-    priceDisplay: '₹5,150',
-    priceNumeric: 5150,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-spark-1350',
@@ -223,9 +205,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Spark Model',
     model: 'SINO SPARK 1350/12V',
     specPrimary: '1150 VA',
+    voltage: '12V',
     warranty: '36 months',
-    priceDisplay: '₹5,650',
-    priceNumeric: 5650,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-spark-1600',
@@ -234,9 +216,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Spark Model',
     model: 'SINO SPARK 1600/12V',
     specPrimary: '1350 VA',
+    voltage: '12V',
     warranty: '36 months',
-    priceDisplay: '₹6,100',
-    priceNumeric: 6100,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-700',
@@ -245,9 +227,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 700/12V',
     specPrimary: '700 VA',
+    voltage: '12V',
     warranty: '48 months',
-    priceDisplay: '₹4,300',
-    priceNumeric: 4300,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-850',
@@ -256,9 +238,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 850/12V',
     specPrimary: '850 VA',
+    voltage: '12V',
     warranty: '48 months',
-    priceDisplay: '₹4,650',
-    priceNumeric: 4650,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-1000',
@@ -267,9 +249,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 1000/12V',
     specPrimary: '1000 VA',
+    voltage: '12V',
     warranty: '48 months',
-    priceDisplay: '₹5,600',
-    priceNumeric: 5600,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-1200',
@@ -278,9 +260,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 1200/12V',
     specPrimary: '1200 VA',
+    voltage: '12V',
     warranty: '48 months',
-    priceDisplay: '₹6,400',
-    priceNumeric: 6400,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-1500',
@@ -289,9 +271,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 1500/12V',
     specPrimary: '1500 VA',
+    voltage: '12V',
     warranty: '48 months',
-    priceDisplay: '₹7,550',
-    priceNumeric: 7550,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-omega-2000',
@@ -300,9 +282,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Omega Model',
     model: 'OMEGA 2000/24V',
     specPrimary: '2000 VA',
+    voltage: '24V',
     warranty: '48 months',
-    priceDisplay: '₹9,600',
-    priceNumeric: 9600,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-2500',
@@ -311,9 +293,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Model',
     model: 'SINO 2500/24V',
     specPrimary: '2500 VA',
+    voltage: '24V',
     warranty: '60 months',
-    priceDisplay: '₹18,160',
-    priceNumeric: 18160,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-4000',
@@ -322,9 +304,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Model',
     model: 'SINO 4000/48V',
     specPrimary: '4000 VA',
+    voltage: '48V',
     warranty: '60 months',
-    priceDisplay: '₹23,490',
-    priceNumeric: 23490,
+    image: IMG_INVERTER,
   },
   {
     id: 'eastman-sino-5500',
@@ -333,9 +315,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'Sino Model',
     model: 'SINO 5500/48V',
     specPrimary: '5500 VA',
+    voltage: '48V',
     warranty: '60 months',
-    priceDisplay: '₹35,550',
-    priceNumeric: 35550,
+    image: IMG_INVERTER,
   },
 
   // ================= V-GUARD INVERTERS =================
@@ -345,8 +327,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Jaadoo Series',
     model: 'JAADOO 400/250W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '12 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-jaadoo-750',
@@ -354,8 +337,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Jaadoo Series',
     model: 'JAADOO 750/540W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-jaadoo-1150',
@@ -363,8 +347,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Jaadoo Series',
     model: 'JAADOO 1150 MILI/760W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-800',
@@ -372,8 +357,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 800 MILI/520W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-1000',
@@ -381,8 +367,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 1000 MILI/660W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-1250',
@@ -390,8 +377,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 1250 MILI/800W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-1550',
@@ -399,8 +387,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 1550 MILI/940W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-1650',
@@ -408,8 +397,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 1650 MILI/1120W',
-    specPrimary: '12V',
+    voltage: '12V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-1750',
@@ -417,8 +407,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 1750 MILI/1260W',
-    specPrimary: '24V',
+    voltage: '24V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-prime-2250',
@@ -426,8 +417,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'Mili Series',
     model: 'PRIME 2250 MILI/1640W',
-    specPrimary: '24V',
+    voltage: '24V',
     warranty: '36 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-smart-3750',
@@ -435,8 +427,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'HKVA (Wifi+Bluetooth)',
     model: 'SMART 3750/2550W',
-    specPrimary: '36V',
+    voltage: '36V',
     warranty: '24 months',
+    image: IMG_INVERTER,
   },
   {
     id: 'vguard-smart-4750',
@@ -444,8 +437,9 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     category: 'Inverters',
     series: 'HKVA (Wifi+Bluetooth)',
     model: 'SMART 4750/3350W',
-    specPrimary: '48V',
+    voltage: '48V',
     warranty: '24 months',
+    image: IMG_INVERTER,
   },
 
   // ================= V-GUARD BATTERIES =================
@@ -456,9 +450,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VJ100/80AH',
     specPrimary: 'Semi Tall',
-    specSecondary: '80 Ah',
+    capacityDisplay: '80 Ah',
     capacityAh: 80,
     warranty: '51 months (27+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vj140p',
@@ -467,9 +462,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VJ140P/100AH',
     specPrimary: 'Semi Tall',
-    specSecondary: '100 Ah',
+    capacityDisplay: '100 Ah',
     capacityAh: 100,
     warranty: '51 months (27+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vj145',
@@ -478,9 +474,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VJ145/135AH',
     specPrimary: 'Tall Tubular',
-    specSecondary: '135 Ah',
+    capacityDisplay: '135 Ah',
     capacityAh: 135,
     warranty: '52 months (28+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vt150p',
@@ -490,6 +487,7 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     model: 'VT150P',
     specPrimary: 'Tall Tubular',
     warranty: '63 months (39+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vt160p',
@@ -499,6 +497,7 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     model: 'VT160P',
     specPrimary: 'Tall Tubular',
     warranty: '63 months (39+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vt200s',
@@ -507,9 +506,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VT200S/200AH',
     specPrimary: 'Tall Tubular',
-    specSecondary: '200 Ah',
+    capacityDisplay: '200 Ah',
     capacityAh: 200,
     warranty: '54 months (30+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vt220',
@@ -518,9 +518,10 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VT220/205AH',
     specPrimary: 'Tall Tubular',
-    specSecondary: '205 Ah',
+    capacityDisplay: '205 Ah',
     capacityAh: 205,
     warranty: '66 months (42+24)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-vt245',
@@ -529,67 +530,63 @@ export const PRICE_LIST_ITEMS: PriceListItem[] = [
     series: 'V-Guard Battery Range',
     model: 'VT245/220AH',
     specPrimary: 'Tall Tubular',
-    specSecondary: '220 Ah',
+    capacityDisplay: '220 Ah',
     capacityAh: 220,
     warranty: '78 months (42+36)',
+    image: IMG_BATTERY,
   },
   {
     id: 'vguard-li-energy-110',
     brand: 'V-Guard',
     category: 'Lithium Batteries',
-    series: 'V-Guard Lithium Battery',
+    series: 'V-Guard Lithium-ion Battery',
     model: 'LI-ENERGY 1.10',
-    specPrimary: 'Lithium-ion, 12.8V 100Ah',
+    specPrimary: 'Lithium-ion',
+    capacityDisplay: '100 Ah',
     capacityAh: 100,
+    voltage: '12.8V',
     warranty: '5 years',
+    image: IMG_LITHIUM,
   },
 ];
 
 export const BATTERY_CAPACITY_FILTERS: number[] = Array.from(
   new Set(
-    PRICE_LIST_ITEMS.map((item) => item.capacityAh).filter(
+    CATALOGUE_ITEMS.map((item) => item.capacityAh).filter(
       (cap): cap is number => typeof cap === 'number'
     )
   )
 ).sort((a, b) => a - b);
 
-export type PriceSortOrder = 'default' | 'low-to-high' | 'high-to-low';
+export const VOLTAGE_FILTERS: string[] = Array.from(
+  new Set(
+    CATALOGUE_ITEMS.map((item) => item.voltage).filter(
+      (v): v is string => typeof v === 'string' && v.length > 0
+    )
+  )
+).sort((a, b) => parseFloat(a) - parseFloat(b));
 
-export function filterAndSortPriceItems(
-  items: PriceListItem[],
+export function filterCatalogueItems(
+  items: CatalogueItem[],
   options: {
-    brand: 'All' | PriceBrand;
-    category: 'All' | PriceCategory;
+    brand: 'All' | CatalogueBrand;
+    category: 'All' | CatalogueCategory;
     capacityAh: 'All' | number;
+    voltage: 'All' | string;
     search: string;
-    sortOrder: PriceSortOrder;
   }
-): PriceListItem[] {
+): CatalogueItem[] {
   const q = options.search.trim().toLowerCase();
 
-  const filtered = items.filter((item) => {
+  return items.filter((item) => {
     if (options.brand !== 'All' && item.brand !== options.brand) return false;
     if (options.category !== 'All' && item.category !== options.category) return false;
     if (options.capacityAh !== 'All' && item.capacityAh !== options.capacityAh) return false;
+    if (options.voltage !== 'All' && item.voltage !== options.voltage) return false;
     if (q) {
-      const hay = `${item.brand} ${item.category} ${item.series} ${item.model} ${item.specPrimary} ${item.specSecondary ?? ''} ${item.warranty ?? ''}`.toLowerCase();
+      const hay = `${item.brand} ${item.category} ${item.series} ${item.model} ${item.specPrimary ?? ''} ${item.capacityDisplay ?? ''} ${item.voltage ?? ''} ${item.warranty ?? ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
-  });
-
-  if (options.sortOrder === 'default') {
-    return filtered;
-  }
-
-  return [...filtered].sort((a, b) => {
-    const aHas = typeof a.priceNumeric === 'number';
-    const bHas = typeof b.priceNumeric === 'number';
-    if (aHas && !bHas) return -1;
-    if (!aHas && bHas) return 1;
-    if (!aHas && !bHas) return 0;
-    return options.sortOrder === 'low-to-high'
-      ? (a.priceNumeric ?? 0) - (b.priceNumeric ?? 0)
-      : (b.priceNumeric ?? 0) - (a.priceNumeric ?? 0);
   });
 }
