@@ -27,37 +27,37 @@ const MAIN_PRODUCTS = [
   {
     name: 'Solar Panels',
     description: 'Generate electricity from sunlight and use it for your everyday needs.',
-    image: '/images/product_solar_panel_1797587191839.jpg',
+    image: '/images/real-rooftop-solar.webp',
     category: 'Solar Panels',
   },
   {
     name: 'Batteries',
     description: 'Choose a battery that suits your power backup requirements.',
-    image: '/images/product_solar_battery_1797587190408.jpg',
+    image: '/images/real-sfsonic-battery.avif',
     category: 'Batteries',
   },
   {
     name: 'Lithium Batteries',
     description: 'Compact lithium batteries suited for regular daily charging and backup.',
-    image: '/images/about_solar_engineering_1797587188974.jpg',
+    image: '/images/real-eastman-inverter-lithium.jpg',
     category: 'Lithium Batteries',
   },
   {
     name: 'Solar Inverters',
     description: 'Run your home lights, fans and appliances using solar and battery power.',
-    image: '/images/product_solar_inverter_1797587191754.jpg',
+    image: '/images/real-sunora-inverter.jpg',
     category: 'Solar Inverters',
   },
   {
     name: 'UPS Systems',
     description: 'Keep your essential electrical devices running during power cuts.',
-    image: '/images/service_ups_system.jpg',
+    image: '/images/real-online-ups.jpg',
     category: 'UPS Systems',
   },
   {
     name: 'Solar Pump Sets',
     description: 'Solar-powered pumping solutions for agricultural water needs.',
-    image: '/images/solution_agri_solar_pump_1797587190650.jpg',
+    image: '/gallery/showroom-solar-pump-and-panel-display.jpg',
     category: 'Solar Pump Sets',
   },
 ];

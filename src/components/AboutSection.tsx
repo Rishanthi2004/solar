@@ -67,8 +67,8 @@ export const AboutSection: React.FC = () => {
           >
             <div className="group relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-[#162B47]/10 bg-[#F4F7FA]">
               <ResilientImage
-                src="/images/about_solar_engineering_1797587188974.jpg"
-                alt="Clean indoor solar hybrid inverter and battery storage system overlooking rooftop solar panels"
+                src="/gallery/showroom-full-interior-overview.jpg"
+                alt="Masimagam Solar and Battery showroom interior in Thottiyam"
                 className="h-72 w-full flex-1 object-cover transition-transform duration-500 group-hover:scale-105 lg:h-full"
                 fallbackTitle="Solar Equipment & Systems"
               />

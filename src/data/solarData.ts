@@ -77,7 +77,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Solar Installation',
     shortDescription:
       'Clean rooftop solar panel mounting and wiring for houses, shops and offices.',
-    image: '/images/hero_solar_architecture_1797587188129.jpg',
+    image: '/images/real-rooftop-solar.webp',
     iconKey: 'sun',
     whatsappMessage:
       'Hello, I would like to ask about Solar Installation for my building.',
@@ -89,7 +89,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Battery Sales',
     shortDescription:
       'Tubular, inverter and lithium batteries matched to your backup time needs.',
-    image: '/images/product_solar_battery_1797587190408.jpg',
+    image: '/images/real-sfsonic-battery.avif',
     iconKey: 'battery',
     whatsappMessage:
       'Hello, I am looking to buy a battery. Please share available brands and models.',
@@ -101,7 +101,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'UPS Online / Offline',
     shortDescription:
       'Online and Offline UPS units to keep computers, billing counters and office devices running.',
-    image: '/images/service_ups_system.jpg',
+    image: '/images/real-online-ups.jpg',
     iconKey: 'zap',
     whatsappMessage:
       'Hello, I would like to enquire about Online / Offline UPS systems.',
@@ -113,7 +113,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Solar System Installation',
     shortDescription:
       'Complete on-grid and off-grid solar setups planned around the appliances you use.',
-    image: '/images/product_ongrid_system_1797655741163.jpg',
+    image: '/images/real-sunora-inverter.jpg',
     iconKey: 'network',
     whatsappMessage:
       'Hello, I would like to enquire about Solar System Installation.',
@@ -125,7 +125,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'DC Home / RO',
     shortDescription:
       'DC solar home lighting setups and power support for RO water purifiers.',
-    image: '/images/service_dc_home_ro.jpg',
+    image: '/gallery/showroom-hybrid-system-and-pump-stand.jpg',
     iconKey: 'droplets',
     whatsappMessage:
       'Hello, I would like to ask about DC Home / RO setups.',
@@ -137,7 +137,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'CCTV Installation',
     shortDescription:
       'Security camera installation with backup power for homes, shops and farms.',
-    image: '/images/service_cctv_installation.jpg',
+    image: '/gallery/showroom-reception-and-battery-racks.jpg',
     iconKey: 'camera',
     whatsappMessage:
       'Hello, I would like to enquire about CCTV Installation.',
@@ -149,7 +149,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Solar Pump Installation',
     shortDescription:
       'Solar water pump setups for borewells, open wells and farm irrigation.',
-    image: '/images/solution_agri_solar_pump_1797587190650.jpg',
+    image: '/gallery/showroom-solar-pump-and-panel-display.jpg',
     iconKey: 'sprout',
     whatsappMessage:
       'Hello, I would like to ask about Solar Pump Installation for agriculture.',
@@ -161,7 +161,7 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Mini and Major Solar Projects',
     shortDescription:
       'Solar setups for small shops as well as larger schools, mills and commercial buildings.',
-    image: '/images/solution_industrial_solar_1797655741642.jpg',
+    image: '/gallery/showroom-full-interior-overview.jpg',
     iconKey: 'wrench',
     whatsappMessage:
       'Hello, I would like to enquire about a Mini or Major Solar Project.',
@@ -214,7 +214,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Generate electricity from sunlight and use it for your everyday needs.',
     fullDescription:
       'Solar panels sized to fit your roof space and daily electrical usage at home, in a shop or on a farm.',
-    image: '/images/product_solar_panel_1797587191839.jpg',
+    image: '/images/real-rooftop-solar.webp',
     specNote: 'Ask us for available panel sizes',
     sampleSpecs: [
       { label: 'Panel Types', value: 'Monocrystalline / Polycrystalline' },
@@ -233,7 +233,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Choose a battery that suits your power backup requirements.',
     fullDescription:
       'Tubular and inverter batteries from trusted brands so you have steady power backup during outages.',
-    image: '/images/product_solar_battery_1797587190408.jpg',
+    image: '/images/real-sfsonic-battery.avif',
     specNote: 'V-Guard · Eastman · Exide · Amaron · SF Sonic',
     sampleSpecs: [
       { label: 'Battery Type', value: 'Tubular / Inverter Battery' },
@@ -252,7 +252,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Compact lithium batteries for regular daily charging and backup.',
     fullDescription:
       'Space-saving lithium battery packs suitable for homes, clinics and offices looking for compact storage.',
-    image: '/images/about_solar_engineering_1797587188974.jpg',
+    image: '/images/real-eastman-inverter-lithium.jpg',
     specNote: 'Eastman · Toraque · V-Guard',
     sampleSpecs: [
       { label: 'Battery Type', value: 'Lithium Storage Pack' },
@@ -271,7 +271,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Convert solar and battery power to run your household appliances.',
     fullDescription:
       'Inverters that handle solar panels, battery charging and normal appliance loads in single-phase or three-phase setups.',
-    image: '/images/product_solar_inverter_1797587191754.jpg',
+    image: '/images/real-sunora-inverter.jpg',
     specNote: 'Single & Three Phase Options',
     sampleSpecs: [
       { label: 'Types', value: 'On-Grid / Off-Grid / Hybrid' },
@@ -289,7 +289,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Keep your essential electrical devices running during power cuts.',
     fullDescription:
       'Online and Offline UPS units to protect computers, billing machines, lab tools and office setups during sudden power cuts.',
-    image: '/images/service_ups_system.jpg',
+    image: '/images/real-online-ups.jpg',
     specNote: 'Online & Offline Models',
     sampleSpecs: [
       { label: 'UPS Types', value: 'Online / Offline' },
@@ -307,7 +307,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Connect solar panels to your existing EB grid supply for daytime use.',
     fullDescription:
       'A grid-connected solar setup without batteries, suited for homes, schools and shops that use most of their power during the day.',
-    image: '/images/product_ongrid_system_1797655741163.jpg',
+    image: '/gallery/showroom-hybrid-system-and-pump-stand.jpg',
     specNote: 'Grid-Connected Setup',
     sampleSpecs: [
       { label: 'Setup', value: 'Solar Panels + Grid-Tie Inverter' },
@@ -326,7 +326,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Store solar power in batteries so you have electricity day and night.',
     fullDescription:
       'Combines solar panels, an inverter and a battery bank so essential lights, fans and appliances keep working during power cuts.',
-    image: '/images/product_offgrid_system_1797655740057.jpg',
+    image: '/gallery/showroom-inverter-and-battery-shelves.jpg',
     specNote: 'Solar Panels + Battery Backup',
     sampleSpecs: [
       { label: 'Setup', value: 'Panels + Inverter + Battery Bank' },
@@ -344,7 +344,7 @@ export const SOLAR_PRODUCTS: SolarProduct[] = [
     shortDescription: 'Solar-powered pumping solutions for agricultural water needs.',
     fullDescription:
       'Solar panel and pump controller sets for daytime water pumping from open wells and borewells on agricultural land.',
-    image: '/images/solution_agri_solar_pump_1797587190650.jpg',
+    image: '/gallery/showroom-solar-pump-and-panel-display.jpg',
     specNote: 'For Borewells & Open Wells',
     sampleSpecs: [
       { label: 'Pump Options', value: 'Surface / Submersible' },
@@ -376,7 +376,7 @@ export const SOLAR_SOLUTIONS: SolarSolution[] = [
     title: 'Residential Solar',
     shortLabel: 'Residential',
     summary: 'Solar and battery setups planned for everyday home appliances and lights.',
-    image: '/images/hero_solar_architecture_1797587188129.jpg',
+    image: '/images/real-rooftop-solar.webp',
     benefits: [
       'Run lights, fans, TV and home appliances smoothly',
       'Battery backup keeps power on during outages',
@@ -391,7 +391,7 @@ export const SOLAR_SOLUTIONS: SolarSolution[] = [
     title: 'Commercial Solar',
     shortLabel: 'Commercial',
     summary: 'Practical solar and UPS options for shops, clinics, offices and schools.',
-    image: '/images/solution_industrial_solar_1797655741642.jpg',
+    image: '/gallery/showroom-full-interior-overview.jpg',
     benefits: [
       'Supports daytime lights, computers, printers and AC units',
       'Keeps billing counters running with UPS backup',
@@ -406,7 +406,7 @@ export const SOLAR_SOLUTIONS: SolarSolution[] = [
     title: 'Agricultural Solar',
     shortLabel: 'Agricultural',
     summary: 'Solar water pumps for daytime irrigation without relying on diesel.',
-    image: '/images/solution_agri_solar_pump_1797587190650.jpg',
+    image: '/gallery/showroom-solar-pump-and-panel-display.jpg',
     benefits: [
       'Direct daytime pumping for fields and orchards',
       'Works with open wells and borewells',
@@ -421,7 +421,7 @@ export const SOLAR_SOLUTIONS: SolarSolution[] = [
     title: 'On-Grid Solar',
     shortLabel: 'On-Grid',
     summary: 'Solar panels connected to your utility line for places with steady grid power.',
-    image: '/images/product_ongrid_system_1797655741163.jpg',
+    image: '/images/real-sunora-inverter.jpg',
     benefits: [
       'No battery bank needed',
       'Uses daytime sunlight directly alongside grid supply',
@@ -436,7 +436,7 @@ export const SOLAR_SOLUTIONS: SolarSolution[] = [
     title: 'Off-Grid Solar',
     shortLabel: 'Off-Grid',
     summary: 'Solar panels paired with tubular or lithium batteries for independent backup.',
-    image: '/images/product_offgrid_system_1797655740057.jpg',
+    image: '/images/real-eastman-inverter-lithium.jpg',
     benefits: [
       'Keeps lights and essentials working during power cuts',
       'Supports 12V, 24V and 48V battery setups',

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
   BatteryCharging,
+  ChevronDown,
   Info,
   RotateCcw,
   Search,
@@ -34,22 +35,22 @@ const CATEGORY_PREVIEW_CARDS: {
 }[] = [
   {
     category: 'Batteries',
-    image: '/images/product_solar_battery_1797587190408.jpg',
+    image: '/images/real-sfsonic-battery.avif',
     caption: 'Tubular & Semi-Tall',
   },
   {
     category: 'Lithium Batteries',
-    image: '/images/about_solar_engineering_1797587188974.jpg',
+    image: '/images/real-eastman-inverter-lithium.jpg',
     caption: 'Lithium-ion Storage',
   },
   {
     category: 'Inverters',
-    image: '/images/product_solar_inverter_1797587191754.jpg',
+    image: '/images/real-sunora-inverter.jpg',
     caption: '12V / 24V / 36V / 48V',
   },
   {
     category: 'Solar Panels',
-    image: '/images/product_solar_panel_1797587191839.jpg',
+    image: '/images/real-rooftop-solar.webp',
     caption: 'Solar PV Modules',
   },
 ];
@@ -107,19 +108,50 @@ const ProductRowActions: React.FC<{ item: CatalogueItem }> = ({ item }) => (
 interface SeriesTableProps {
   seriesName: string;
   items: CatalogueItem[];
+  defaultMobileOpen?: boolean;
+  forceMobileOpen?: boolean;
 }
 
-const SeriesGroupTable: React.FC<SeriesTableProps> = ({ seriesName, items }) => {
+const SeriesGroupTable: React.FC<SeriesTableProps> = ({
+  seriesName,
+  items,
+  defaultMobileOpen = false,
+  forceMobileOpen = false,
+}) => {
+  const [mobileOpen, setMobileOpen] = useState(defaultMobileOpen);
+  const isMobileExpanded = forceMobileOpen || mobileOpen;
+
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#162B47]/10 bg-white shadow-2xs">
-      <div className="flex items-center justify-between border-b border-[#162B47]/10 bg-[#F4F7FA] px-5 py-3">
-        <h4 className="font-display text-sm font-bold text-[#162B47] sm:text-base">
-          {seriesName}
-        </h4>
+    <div className="overflow-hidden rounded-xl border border-[#162B47]/10 bg-white shadow-2xs sm:rounded-2xl">
+      {/* Desktop Static Series Header */}
+      <div className="hidden items-center justify-between border-b border-[#162B47]/10 bg-[#F4F7FA] px-5 py-3 md:flex">
+        <h4 className="font-display text-base font-bold text-[#162B47]">{seriesName}</h4>
         <span className="font-mono text-xs text-[#5A708B]">
           {items.length} {items.length === 1 ? 'model' : 'models'}
         </span>
       </div>
+
+      {/* Mobile Collapsible Accordion Header */}
+      <button
+        type="button"
+        onClick={() => setMobileOpen((prev) => !prev)}
+        aria-expanded={isMobileExpanded}
+        className="flex w-full items-center justify-between bg-[#F4F7FA] px-3.5 py-2.5 text-left md:hidden"
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <h4 className="truncate font-display text-sm font-bold text-[#162B47]">
+            {seriesName}
+          </h4>
+          <span className="shrink-0 rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#5A708B]">
+            {items.length}
+          </span>
+        </div>
+        <ChevronDown
+          className={`h-4 w-4 shrink-0 text-[#18756C] transition-transform duration-200 ${
+            isMobileExpanded ? 'rotate-180' : ''
+          }`}
+        />
+      </button>
 
       {/* Desktop Table */}
       <div className="hidden overflow-x-auto md:block">
@@ -200,69 +232,68 @@ const SeriesGroupTable: React.FC<SeriesTableProps> = ({ seriesName, items }) => 
         </table>
       </div>
 
-      {/* Mobile Cards */}
-      <div className="divide-y divide-[#162B47]/10 md:hidden">
-        {items.map((item) => (
-          <div key={item.id} className="space-y-3 p-4">
-            <div className="flex items-start gap-3">
-              <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-[#162B47]/10 bg-[#EEF3F8]">
-                <ResilientImage
-                  src={item.image}
-                  alt={getFullModelLabel(item)}
-                  className="h-full w-full object-cover"
-                  fallbackTitle={item.model}
-                />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-mono text-sm font-bold text-[#162B47]">{item.model}</p>
-                <p className="mt-0.5 text-xs text-[#5A708B]">
-                  {item.category}
-                  {item.specPrimary && !item.specPrimary.endsWith('VA')
-                    ? ` · ${item.specPrimary}`
-                    : ''}
-                </p>
-              </div>
-            </div>
+      {/* Compact Mobile Rows (Accordion Body) */}
+      {isMobileExpanded && (
+        <div className="divide-y divide-[#162B47]/8 border-t border-[#162B47]/10 md:hidden">
+          {items.map((item) => {
+            const capOrVa =
+              item.capacityDisplay ||
+              (item.specPrimary && item.specPrimary.endsWith('VA') ? item.specPrimary : null);
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              {(item.capacityDisplay || (item.specPrimary && item.specPrimary.endsWith('VA'))) && (
-                <span className="rounded-md bg-[#F2B035]/20 px-2.5 py-1 font-mono font-bold text-[#162B47]">
-                  {item.capacityDisplay || item.specPrimary}
-                </span>
-              )}
-              {item.voltage && (
-                <span className="rounded-md bg-[#F4F7FA] px-2.5 py-1 font-mono font-semibold text-[#162B47]">
-                  {item.voltage}
-                </span>
-              )}
-              {item.warranty && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#E7F5F3] px-2.5 py-1 font-semibold text-[#18756C]">
-                  <ShieldCheck className="h-3 w-3 shrink-0" />
-                  <span>{item.warranty}</span>
-                </span>
-              )}
-            </div>
+            return (
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-2.5 px-3.5 py-2.5"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-mono text-xs font-bold text-[#162B47]">
+                    {item.model}
+                  </p>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {capOrVa && (
+                      <span className="rounded bg-[#F2B035]/20 px-1.5 py-0.5 font-mono font-bold text-[#162B47]">
+                        {capOrVa}
+                      </span>
+                    )}
+                    {item.voltage && (
+                      <span className="rounded bg-[#F4F7FA] px-1.5 py-0.5 font-mono font-semibold text-[#162B47]">
+                        {item.voltage}
+                      </span>
+                    )}
+                    {item.specPrimary && !item.specPrimary.endsWith('VA') && (
+                      <span className="text-[#5A708B]">{item.specPrimary}</span>
+                    )}
+                    {item.warranty && (
+                      <span className="rounded bg-[#E7F5F3] px-1.5 py-0.5 font-semibold text-[#18756C]">
+                        {item.warranty}
+                      </span>
+                    )}
+                  </div>
+                </div>
 
-            <div className="flex items-center gap-2 pt-1">
-              <a
-                href={buildProductWhatsAppHref(item)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#18756C] px-3 py-2 text-xs font-semibold text-white"
-              >
-                <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
-                <span>WhatsApp Enquiry</span>
-              </a>
-              <Link
-                href={buildProductEnquiryHref(item)}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-[#162B47]/15 bg-[#F4F7FA] px-3.5 py-2 text-xs font-semibold text-[#162B47]"
-              >
-                Enquire
-              </Link>
-            </div>
-          </div>
-        ))}
-      </div>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <a
+                    href={buildProductWhatsAppHref(item)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Enquire about ${getFullModelLabel(item)} on WhatsApp`}
+                    className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#18756C] px-2.5 text-[11px] font-semibold text-white"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
+                    <span>Ask</span>
+                  </a>
+                  <Link
+                    href={buildProductEnquiryHref(item)}
+                    className="inline-flex h-8 items-center rounded-lg border border-[#162B47]/15 bg-[#F4F7FA] px-2 text-[11px] font-semibold text-[#162B47]"
+                  >
+                    Quote
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 };
@@ -575,19 +606,19 @@ export const BrandCatalogue: React.FC = () => {
             >
               {/* EASTMAN SECTION */}
               {eastmanItems.length > 0 && (
-                <div className="space-y-5">
-                  <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#27A59A]/25 bg-[#F4F7FA] p-5 sm:flex-row sm:items-center sm:p-6">
-                    <div className="flex items-center gap-4">
+                <div className="space-y-3 md:space-y-5">
+                  <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#27A59A]/25 bg-[#F4F7FA] p-3.5 sm:flex-row sm:items-center sm:rounded-2xl sm:p-6">
+                    <div className="flex items-center gap-3 sm:gap-4">
                       <img
                         src="/brands/eastman.png"
                         alt="Eastman logo"
-                        className="h-11 w-auto object-contain sm:h-12"
+                        className="h-9 w-auto object-contain sm:h-12"
                       />
                       <div>
-                        <h3 className="font-display text-xl font-bold text-[#162B47]">
+                        <h3 className="font-display text-lg font-bold text-[#162B47] sm:text-xl">
                           Eastman Products
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#435B78]">
+                        <p className="mt-0.5 hidden text-xs text-[#435B78] sm:block">
                           Batteries (City Max, Smart, Dawn, Regular, Special), Solar Panels &amp;
                           Inverters (Wattrix, Sino Spark, Omega, Sino)
                         </p>
@@ -595,12 +626,14 @@ export const BrandCatalogue: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-5">
-                    {groupBySeries(eastmanItems).map(([seriesName, groupItems]) => (
+                  <div className="space-y-2.5 md:space-y-5">
+                    {groupBySeries(eastmanItems).map(([seriesName, groupItems], idx) => (
                       <SeriesGroupTable
                         key={seriesName}
                         seriesName={seriesName}
                         items={groupItems}
+                        defaultMobileOpen={idx === 0}
+                        forceMobileOpen={hasActiveFilters}
                       />
                     ))}
                   </div>
@@ -609,19 +642,19 @@ export const BrandCatalogue: React.FC = () => {
 
               {/* V-GUARD SECTION */}
               {vguardItems.length > 0 && (
-                <div className="space-y-5">
-                  <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#27A59A]/25 bg-[#F4F7FA] p-5 sm:flex-row sm:items-center sm:p-6">
-                    <div className="flex items-center gap-4">
+                <div className="space-y-3 md:space-y-5">
+                  <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#27A59A]/25 bg-[#F4F7FA] p-3.5 sm:flex-row sm:items-center sm:rounded-2xl sm:p-6">
+                    <div className="flex items-center gap-3 sm:gap-4">
                       <img
                         src="/brands/vguard.png"
                         alt="V-Guard logo"
-                        className="h-10 w-auto object-contain sm:h-11"
+                        className="h-8 w-auto object-contain sm:h-11"
                       />
                       <div>
-                        <h3 className="font-display text-xl font-bold text-[#162B47]">
+                        <h3 className="font-display text-lg font-bold text-[#162B47] sm:text-xl">
                           V-Guard Products
                         </h3>
-                        <p className="mt-0.5 text-xs text-[#435B78]">
+                        <p className="mt-0.5 hidden text-xs text-[#435B78] sm:block">
                           Inverters (Jaadoo, Mili, HKVA Smart), Tubular Batteries &amp; LI-ENERGY
                           Lithium-ion
                         </p>
@@ -629,12 +662,14 @@ export const BrandCatalogue: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="space-y-5">
-                    {groupBySeries(vguardItems).map(([seriesName, groupItems]) => (
+                  <div className="space-y-2.5 md:space-y-5">
+                    {groupBySeries(vguardItems).map(([seriesName, groupItems], idx) => (
                       <SeriesGroupTable
                         key={seriesName}
                         seriesName={seriesName}
                         items={groupItems}
+                        defaultMobileOpen={idx === 0}
+                        forceMobileOpen={hasActiveFilters}
                       />
                     ))}
                   </div>

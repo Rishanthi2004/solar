@@ -1,34 +1,107 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, PhoneCall } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/solarData';
-import { ResilientImage } from './ResilientImage';
+
+const HERO_STRIP_IMAGES = [
+  {
+    src: '/images/real-rooftop-solar.webp',
+    alt: 'Rooftop solar panel installation',
+  },
+  {
+    src: '/gallery/showroom-full-interior-overview.jpg',
+    alt: 'Masimagam Solar and Battery showroom in Thottiyam',
+  },
+  {
+    src: '/gallery/showroom-solar-pump-and-panel-display.jpg',
+    alt: 'Solar pump set and solar panel display in showroom',
+  },
+  {
+    src: '/gallery/showroom-inverter-and-battery-shelves.jpg',
+    alt: 'Inverters and batteries inside Masimagam showroom',
+  },
+  {
+    src: '/gallery/showroom-exide-amaron-battery-display.jpg',
+    alt: 'Exide and Amaron battery shelves in Masimagam showroom',
+  },
+  {
+    src: '/images/real-eastman-inverter-lithium.jpg',
+    alt: 'Eastman solar inverter and lithium battery',
+  },
+];
 
 export const HeroSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const offsetRef = useRef(0);
+
+  const repeated = [...HERO_STRIP_IMAGES, ...HERO_STRIP_IMAGES];
+
+  useEffect(() => {
+    if (shouldReduceMotion) return;
+    let rafId = 0;
+    let lastTime = performance.now();
+    const speedPxPerSec = 36;
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      const el = trackRef.current;
+      if (el) {
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0) {
+          offsetRef.current += speedPxPerSec * dt;
+          if (offsetRef.current >= halfWidth) {
+            offsetRef.current -= halfWidth;
+          }
+          el.style.transform = `translate3d(-${offsetRef.current.toFixed(2)}px, 0, 0)`;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [shouldReduceMotion]);
 
   return (
     <section
       id="home"
       className="relative flex min-h-[540px] items-center overflow-hidden bg-[#0F2038] pb-16 pt-28 text-white sm:min-h-[600px] sm:pb-20 sm:pt-32"
     >
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <ResilientImage
-          src="/images/hero_solar_architecture_1797587188129.jpg"
-          alt="Solar panels installed on a sunlit rooftop"
-          className="h-full w-full object-cover object-center"
-          fallbackTitle={BUSINESS_INFO.name}
-        />
+      {/* Continuous Horizontal Moving Background Photo Strip */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div
+          ref={trackRef}
+          className="flex h-full w-max items-stretch will-change-transform"
+        >
+          {repeated.map((img, idx) => (
+            <div
+              key={`${img.src}-${idx}`}
+              className="h-full w-[78vw] shrink-0 overflow-hidden sm:w-[50vw] lg:w-[36vw]"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+          ))}
+        </div>
+
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0F2038]/92 via-[#13333D]/80 to-[#162B47]/45"
+          className="absolute inset-0 z-10 bg-gradient-to-r from-[#0F2038]/92 via-[#13333D]/78 to-[#162B47]/52"
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Hero Foreground Content */}
+      <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <motion.h1
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
@@ -73,6 +146,8 @@ export const HeroSection: React.FC = () => {
           </motion.div>
         </div>
       </div>
+
+      <span className="sr-only">{BUSINESS_INFO.name}</span>
     </section>
   );
 };

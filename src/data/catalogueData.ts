@@ -35,10 +35,10 @@ export const CATALOGUE_CATEGORIES: CatalogueCategory[] = [
   'Solar Panels',
 ];
 
-const IMG_BATTERY = '/images/product_solar_battery_1797587190408.jpg';
-const IMG_LITHIUM = '/images/about_solar_engineering_1797587188974.jpg';
-const IMG_INVERTER = '/images/product_solar_inverter_1797587191754.jpg';
-const IMG_PANEL = '/images/product_solar_panel_1797587191839.jpg';
+const IMG_BATTERY = '/images/real-sfsonic-battery.avif';
+const IMG_LITHIUM = '/images/real-eastman-inverter-lithium.jpg';
+const IMG_INVERTER = '/images/real-sunora-inverter.jpg';
+const IMG_PANEL = '/images/real-rooftop-solar.webp';
 
 export const CATALOGUE_ITEMS: CatalogueItem[] = [
   // ================= EASTMAN BATTERIES =================
