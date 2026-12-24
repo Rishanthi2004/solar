@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { GALLERY_ITEMS } from '../data/galleryData';
 import { GalleryLightbox } from './GalleryLightbox';
 
@@ -55,19 +55,35 @@ export const MovingGalleryStrip: React.FC = () => {
     <section
       id="our-products-projects"
       aria-label="Our Products and Projects"
-      className="bg-white py-14 sm:py-18"
+      className="overflow-x-hidden bg-white py-14 sm:py-18"
     >
       <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 className="font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl">
+        <motion.h2
+          initial={shouldReduceMotion ? false : { opacity: 0, x: -56 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl"
+        >
           A Glimpse of Our Work
-        </h2>
-        <p className="mt-1.5 text-sm text-[#435B78] sm:text-base">
+        </motion.h2>
+        <motion.p
+          initial={shouldReduceMotion ? false : { opacity: 0, x: 56 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-1.5 text-sm text-[#435B78] sm:text-base"
+        >
           Our products, installations and solar solutions.
-        </p>
+        </motion.p>
       </div>
 
       {/* Full-width single horizontal moving image strip — no cards, borders, or shadows */}
-      <div
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, x: 64 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -97,16 +113,30 @@ export const MovingGalleryStrip: React.FC = () => {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <div className="mt-7 text-center">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-7 text-center"
+      >
         <Link
           href="/gallery"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#18756C] transition-colors hover:text-[#162B47]"
+          className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#18756C] transition-colors hover:text-[#162B47]"
         >
-          <span>Explore Our Gallery →</span>
+          <span>Explore Our Gallery</span>
+          <motion.span
+            aria-hidden="true"
+            animate={shouldReduceMotion ? undefined : { x: [0, 4, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="inline-block"
+          >
+            →
+          </motion.span>
         </Link>
-      </div>
+      </motion.div>
 
       <GalleryLightbox
         items={GALLERY_ITEMS}

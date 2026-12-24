@@ -33,20 +33,34 @@ export const ServicesSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="services" className="bg-[#F4F7FA] py-12 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="services" className="relative overflow-hidden bg-[#0F2038] py-12 sm:py-16 lg:py-20">
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <img
+          src="/images/services-solar-battery-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="h-full w-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-[#0F2038]/86 via-[#13333D]/78 to-[#0E4D45]/84"
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-balance font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl">
+            <h2 className="text-balance font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               How We Can Help
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#435B78]">
+          <p className="max-w-md text-sm text-white/85">
             Sales, installation and service support for homes, shops, offices and farms.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-5 [perspective:1200px] sm:mt-10 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES_LIST.map((service, index) => {
             const Icon = SERVICE_ICONS[service.iconKey] ?? Sun;
             const whatsappHref = buildWhatsAppUrl(service.whatsappMessage);
@@ -59,16 +73,26 @@ export const ServicesSection: React.FC = () => {
             return (
               <motion.article
                 key={service.id}
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                whileHover={shouldReduceMotion ? undefined : { y: -6 }}
+                initial={
+                  shouldReduceMotion
+                    ? false
+                    : {
+                        opacity: 0,
+                        scale: 0.62,
+                        y: 26,
+                        rotateX: 16,
+                      }
+                }
+                whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
+                viewport={{ once: false, amount: 0.18 }}
+                whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.015 }}
                 transition={{
-                  duration: 0.36,
-                  delay: index * 0.04,
+                  duration: 0.58,
+                  delay: (index % 4) * 0.09,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#162B47]/10 bg-white shadow-xs transition-shadow duration-200 hover:border-[#27A59A]/45 hover:shadow-lg"
+                style={{ transformOrigin: 'center center' }}
+                className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/25 bg-white/95 shadow-md backdrop-blur-xs transition-shadow duration-200 hover:border-[#F2B035]/60 hover:bg-white hover:shadow-xl"
               >
                 <div>
                   <div className="relative aspect-16/10 w-full overflow-hidden bg-[#EEF3F8]">
@@ -82,7 +106,7 @@ export const ServicesSection: React.FC = () => {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-[#0F2038]/55 via-transparent to-transparent"
                     />
-                    <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#18756C] shadow-md backdrop-blur-xs transition-transform duration-300 group-hover:scale-105">
+                    <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-[#18756C] shadow-md backdrop-blur-xs transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>

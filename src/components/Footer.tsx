@@ -2,8 +2,10 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Clock, Instagram, MapPin, Phone, User } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { EASE_OUT_EXPO } from './MotionPrimitives';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { BUSINESS_INFO, buildWhatsAppUrl } from '../data/solarData';
 
@@ -20,6 +22,8 @@ const QUICK_LINKS = [
 ];
 
 export const Footer: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <footer className="bg-[#0F2038] text-white">
       <div
@@ -29,7 +33,13 @@ export const Footer: React.FC = () => {
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-5"
+          >
             <Link href="/" className="inline-flex items-center gap-3">
               <BrandLogo className="h-11 w-11 shrink-0" withDisc />
               <div className="flex flex-col leading-none">
@@ -71,22 +81,37 @@ export const Footer: React.FC = () => {
                 <span>Instagram</span>
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-3">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-3"
+          >
             <h3 className="font-display text-sm font-semibold text-white">Quick Links</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               {QUICK_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition-colors hover:text-[#F2B035]">
+                  <Link
+                    href={link.href}
+                    className="inline-block transition-all duration-200 hover:translate-x-1 hover:text-[#F2B035]"
+                  >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
-          <div className="lg:col-span-4">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.48, delay: 0.16, ease: EASE_OUT_EXPO }}
+            className="lg:col-span-4"
+          >
             <h3 className="font-display text-sm font-semibold text-white">Contact Details</h3>
             <ul className="mt-4 space-y-3.5 text-sm text-white/80">
               <li className="flex items-center gap-2.5">
@@ -120,7 +145,7 @@ export const Footer: React.FC = () => {
                 <span>{BUSINESS_INFO.hoursFull}</span>
               </li>
             </ul>
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">

@@ -71,31 +71,42 @@ export const BackupCalculatorSection: React.FC = () => {
     : 'Hello MASIMAGAM SOLAR AND BATTERY, please help me choose a suitable battery capacity and inverter for my backup load.';
 
   return (
-    <section id="calculator" className="bg-white py-16 sm:py-20 lg:py-24">
+    <section id="calculator" className="overflow-x-hidden bg-white py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          >
             <h2 className="text-balance font-display text-2xl font-bold tracking-tight text-[#162B47] sm:text-3xl">
               Battery Backup Calculator
             </h2>
             <p className="mt-1.5 text-sm text-[#435B78]">
               Estimate backup duration based on battery capacity, voltage, and connected load.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="inline-flex items-center gap-2 self-start rounded-xl border border-[#162B47]/10 bg-[#F4F7FA] px-3.5 py-2 font-mono text-xs text-[#233E63] sm:self-auto">
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 60 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-[#162B47]/10 bg-[#F4F7FA] px-3.5 py-2 font-mono text-xs text-[#233E63] sm:self-auto"
+          >
             <Calculator className="h-4 w-4 text-[#18756C]" />
             <span>(Ah × V × 0.8) ÷ Watts</span>
-          </div>
+          </motion.div>
         </div>
 
         <div className="mt-8 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
           {/* Left: Customer Input Card */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: -72, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.58, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-col justify-between rounded-2xl border border-[#162B47]/12 bg-[#F4F7FA] p-6 shadow-xs sm:p-8 lg:col-span-7"
           >
             <div className="space-y-6">
@@ -286,13 +297,23 @@ export const BackupCalculatorSection: React.FC = () => {
 
           {/* Right: Premium Result Card */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            initial={shouldReduceMotion ? false : { opacity: 0, x: 72, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.58, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="flex lg:col-span-5"
           >
             <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#27A59A]/25 bg-gradient-to-br from-[#162B47] via-[#183353] to-[#0F2038] p-6 text-white shadow-lg sm:p-8">
+              <motion.div
+                aria-hidden="true"
+                animate={
+                  shouldReduceMotion
+                    ? undefined
+                    : { scale: [1, 1.18, 1], opacity: [0.15, 0.3, 0.15] }
+                }
+                transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[#27A59A]/25 blur-2xl"
+              />
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-3">
                   <div className="inline-flex items-center gap-2 text-[#3EC0B2]">
@@ -301,9 +322,13 @@ export const BackupCalculatorSection: React.FC = () => {
                       Estimated Backup Time
                     </span>
                   </div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#F2B035] backdrop-blur-xs">
+                  <motion.div
+                    animate={shouldReduceMotion ? undefined : { scale: [1, 1.08, 1] }}
+                    transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#F2B035] backdrop-blur-xs"
+                  >
                     <BatteryCharging className="h-4 w-4" />
-                  </div>
+                  </motion.div>
                 </div>
 
                 {calculation ? (

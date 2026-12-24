@@ -22,13 +22,25 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2038] via-[#162B47] to-[#133A42] pb-12 pt-28 text-white sm:pb-16 sm:pt-32">
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none -right-24 -top-16 absolute h-72 w-72 rounded-full bg-[#27A59A]/20 blur-3xl"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : { y: [0, -14, 0], scale: [1, 1.08, 1], opacity: [0.55, 0.85, 0.55] }
+        }
+        transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none -right-24 -top-16 absolute h-72 w-72 rounded-full bg-[#27A59A]/25 blur-3xl"
       />
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none -bottom-24 left-12 absolute h-64 w-64 rounded-full bg-[#F2B035]/15 blur-3xl"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : { y: [0, 12, 0], scale: [1, 1.1, 1], opacity: [0.45, 0.75, 0.45] }
+        }
+        transition={{ duration: 8.5, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none -bottom-24 left-12 absolute h-64 w-64 rounded-full bg-[#F2B035]/18 blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

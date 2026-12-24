@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { buildWhatsAppUrl } from '../data/solarData';
 
 interface SliderBrand {
@@ -105,15 +105,33 @@ export const BrandSlider: React.FC = () => {
     <section
       id="brands"
       aria-label="Brands We Deal With"
-      className="border-b border-[#162B47]/8 bg-white py-10 sm:py-14"
+      className="overflow-x-hidden border-b border-[#162B47]/8 bg-white py-10 sm:py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, x: -48 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8"
+      >
         <h2 className="font-display text-xl font-bold tracking-tight text-[#162B47] sm:text-2xl">
           Brands We Deal With
         </h2>
-      </div>
+        <motion.div
+          aria-hidden="true"
+          initial={shouldReduceMotion ? false : { scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto mt-2.5 h-0.5 w-16 origin-center rounded-full bg-gradient-to-r from-[#18756C] to-[#F2B035]"
+        />
+      </motion.div>
 
-      <div
+      <motion.div
+        initial={shouldReduceMotion ? false : { opacity: 0, x: 56 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
@@ -157,7 +175,7 @@ export const BrandSlider: React.FC = () => {
             </a>
           ))}
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };
