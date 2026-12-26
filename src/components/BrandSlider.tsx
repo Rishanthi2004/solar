@@ -16,7 +16,7 @@ const SLIDER_BRANDS: SliderBrand[] = [
     name: 'V-Guard',
     tag: 'Battery, Inverter & Lithium',
     logoSrc: '/brands/vguard.png',
-    sizeClass: 'h-10 sm:h-12',
+    sizeClass: 'h-12 sm:h-14',
   },
   {
     name: 'Eastman',
